@@ -19,7 +19,6 @@ import { AlertVariant } from '@patternfly/react-core';
 import _ from 'lodash';
 import { Observable } from 'rxjs';
 import {
-  ActiveRecordingsFilterInput as GqlActiveRecordingsFilterInput,
   AnalysisResult as GqlAnalysisResult,
   Evaluation as GqlEvaluation,
   Report as GqlReport,
@@ -230,18 +229,14 @@ export interface HeapDumpsResponse {
 // ======================================
 export type RecordingDirectory = components['schemas']['ArchivedRecordingDirectory'];
 
-export type RecordingState = components['schemas']['RecordingState'];
+export enum RecordingState {
+  STOPPED = 'STOPPED',
+  STARTING = 'STARTING',
+  RUNNING = 'RUNNING',
+  STOPPING = 'STOPPING',
+}
 
-// A Record (rather than a bare array) so that adding, removing, or renaming a state in the schema
-// causes a compile error here via excess/missing-property checking, instead of silently drifting.
-const RECORDING_STATE_MEMBERS: Record<RecordingState, true> = {
-  NEW: true,
-  DELAYED: true,
-  RUNNING: true,
-  STOPPED: true,
-  CLOSED: true,
-};
-export const RECORDING_STATES = Object.keys(RECORDING_STATE_MEMBERS) as RecordingState[];
+export const RECORDING_STATES = Object.values(RecordingState);
 
 // The recording-creation request body, as declared inline on the POST
 // /api/v4/targets/{targetId}/recordings path (not under components['schemas'], so it's referenced
@@ -284,15 +279,50 @@ export type AnalysisFinding = components['schemas']['ThreadDumpAnalysisResult'];
 
 export type ThreadDumpAnalysisResult = components['schemas']['ThreadDumpAnalysis'];
 
-export type ArchivedRecording = components['schemas']['ArchivedRecording'];
+export interface ArchivedRecording extends Recording {
+  jvmId?: string;
+  archivedTime: number;
+  size: number;
+}
 
-export type ActiveRecording = components['schemas']['LinkedRecordingDescriptor'];
+export interface ActiveRecording extends Recording {
+  id: string;
+  state: RecordingState;
+  duration: number; // In miliseconds
+  startTime: number;
+  archiveOnStop: boolean;
+  continuous: boolean;
+  toDisk: boolean;
+  maxSize: number;
+  maxAge: number;
+  remoteId: number;
+}
 
-export type HeapDumpDirectory = components['schemas']['ArchivedHeapDumpDirectory'];
+export interface HeapDumpDirectory {
+  jvmId: string;
+  heapDumps: HeapDump[];
+}
 
-export type HeapDump = components['schemas']['HeapDump'];
+export interface HeapDump {
+  downloadUrl: string;
+  heapDumpId: string;
+  jvmId?: string;
+  lastModified?: number;
+  size: number;
+  metadata?: Metadata;
+}
 
-export type ActiveRecordingsFilterInput = GqlActiveRecordingsFilterInput;
+export interface ActiveRecordingsFilterInput {
+  name?: string;
+  state?: string;
+  continuous?: boolean;
+  toDisk?: boolean;
+  durationMsGreaterThanEqual?: number;
+  durationMsLessThanEqual?: number;
+  startTimeMsBeforeEqual?: number;
+  startTimeMsAfterEqual?: number;
+  labels?: string[] | string;
+}
 
 export type PermissionResponse = components['schemas']['PermissionResponse'];
 
@@ -353,7 +383,11 @@ export interface HeapDumpCountResponse {
 // ======================================
 // Credential resources
 // ======================================
-export type MatchedCredential = components['schemas']['CredentialMatchResult'];
+export interface MatchedCredential {
+  id: string;
+  matchExpression: string;
+  targets: Target[];
+}
 
 // ======================================
 // Agent-related resources
@@ -379,7 +413,20 @@ export interface EventProbe {
 // ======================================
 // Rule resources
 // ======================================
-export type Rule = components['schemas']['Rule'];
+export interface Rule {
+  id?: string;
+  name: string;
+  description: string;
+  matchExpression: string;
+  enabled: boolean;
+  eventSpecifier: string;
+  archivalPeriodSeconds: number;
+  initialDelaySeconds: number;
+  preservedArchives: number;
+  maxAgeSeconds: number;
+  maxSizeBytes: number;
+  metadata: Metadata;
+}
 
 // ======================================
 // Smart Triggers Resources
@@ -453,7 +500,18 @@ export enum AutomatedAnalysisScore {
 // ======================================
 // Discovery/Target resources
 // ======================================
-export type Target = components['schemas']['Target'];
+export interface Target {
+  id?: string; // present in responses but we must not include it in requests to create targets
+  jvmId?: string; // present in responses, but we do not need to provide it in requests
+  agent: boolean;
+  connectUrl: string;
+  alias: string;
+  labels: KeyValue[];
+  annotations: {
+    cryostat: KeyValue[];
+    platform: KeyValue[];
+  };
+}
 
 export type NullableTarget = Target | undefined;
 
@@ -496,8 +554,8 @@ export interface LineageNode {
 }
 
 interface _AbstractNode extends LineageNode {
-  readonly id: number;
-  readonly labels: DiscoveryNodeFields['labels'];
+  readonly id: string;
+  readonly labels: KeyValue[];
 }
 
 export interface EnvironmentNode extends _AbstractNode {
@@ -669,7 +727,7 @@ export enum RevisionType {
  */
 export interface AuditEntity {
   /** Entity ID */
-  id: number;
+  id: string;
   /** Revision number when this change occurred */
   rev: number;
   /** Type of operation (ADD/MODIFY/DELETE) */

@@ -114,8 +114,8 @@ export const fakeAARecording: ActiveRecording = {
     ],
   },
   startTime: 1680732807,
-  id: 0,
-  state: 'RUNNING',
+  id: '0',
+  state: RecordingState.RUNNING,
   duration: 0, // Continuous
   continuous: false,
   toDisk: false,
