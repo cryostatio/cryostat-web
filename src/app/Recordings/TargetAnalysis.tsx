@@ -152,13 +152,9 @@ export const TargetAnalysis: React.FC<TargetAnalysisProps> = ({ target, refreshR
     // this will trigger a ReportSuccess notification which we are listening for,
     // and the response body with the job ID is not particularly relevant
     addSubscription(
-      context.api
-        .sendRequest('v4.1', `/targets/${target.id}/reports`, {
-          method: 'POST',
-        })
-        .subscribe({
-          error: () => setLoading(false),
-        }),
+      context.api.generateTargetReport(target).subscribe({
+        error: () => setLoading(false),
+      }),
     );
   }, [target, hasSources, addSubscription, context.api, setLoading]);
 

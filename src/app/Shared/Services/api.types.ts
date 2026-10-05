@@ -26,7 +26,7 @@ import {
 } from 'src/schema/graphql.types';
 import { components, paths } from 'src/schema/openapi.types';
 
-export type ApiVersion = 'unversioned' | 'v4' | 'v4.1' | 'v4.3' | 'beta';
+export type ApiVersion = 'unversioned' | 'v5' | 'beta';
 
 // ======================================
 // Common Resources
@@ -123,11 +123,26 @@ export type MatchedExpression = components['schemas']['MatchedExpression'];
 // ======================================
 // Health Resources
 // ======================================
-export type GrafanaDashboardUrlGetResponse = components['schemas']['DashboardUrl'];
+export interface Services {
+  dashboard: ExternalService;
+  datasource: InternalService;
+  reports: InternalService;
+}
 
-export type GrafanaDatasourceUrlGetResponse = components['schemas']['DatasourceUrl'];
+export interface InternalService {
+  configured: boolean;
+  available: boolean;
+}
 
-export type HealthGetResponse = components['schemas']['ApplicationHealth'];
+export interface ExternalService extends InternalService {
+  url: string;
+}
+
+export interface HealthGetResponse {
+  cryostatVersion: string;
+  build: BuildInfo;
+  services: Services;
+}
 
 // ======================================
 // Auth Resources
@@ -471,6 +486,12 @@ export interface CachedReportValue {
 export interface CachedHeapDumpReportValue {
   report: HeapDumpAnalysisResult;
   timestamp: number;
+}
+
+export interface ReportRule {
+  id: string;
+  name: string;
+  topic: string;
 }
 
 // [topic, { ruleName, score, description, ... }}]
