@@ -341,7 +341,7 @@ export const CustomRecordingForm: React.FC<CustomRecordingFormProps> = ({ onExit
       addSubscription(
         forkJoin({
           templates: context.api.getTargetEventTemplates(t),
-          recordingOptions: context.api.doGet<AdvancedRecordingOptions>(`targets/${t.id}/recordingOptions`),
+          recordingOptions: context.api.getTargetRecordingOptions(t),
           asprofSupported: context.api.isAsyncProfilerSupported(t),
         }).subscribe({
           next: ({ templates, recordingOptions, asprofSupported: supported }) => {

@@ -142,7 +142,6 @@ const tableColumns: TableColumn[] = [
 ];
 
 export interface ActiveRecordingsTableProps {
-  archiveEnabled: boolean;
   initialPanelContent?: string;
   toolbarBreakReference?: HTMLElement | (() => HTMLElement);
 }
@@ -554,7 +553,6 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
         filteredRecordings={filteredRecordings}
         updateFilters={updateFilters}
         handleClearFilters={handleClearFilters}
-        archiveEnabled={props.archiveEnabled}
         handleCreateRecording={handleCreateRecording}
         handleArchiveRecordings={handleArchiveRecordings}
         handleSync={handleSync}
@@ -574,7 +572,6 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
       filteredRecordings,
       updateFilters,
       handleClearFilters,
-      props.archiveEnabled,
       handleCreateRecording,
       handleArchiveRecordings,
       handleEditLabels,
@@ -687,7 +684,6 @@ export interface ActiveRecordingsToolbarProps {
   filteredRecordings: ActiveRecording[];
   updateFilters: (target: string, updateFilterOptions: UpdateFilterOptions) => void;
   handleClearFilters: () => void;
-  archiveEnabled: boolean;
   handleCreateRecording: () => void;
   handleArchiveRecordings: () => void;
   handleSync: () => void;
@@ -750,7 +746,7 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
   );
 
   const buttons = React.useMemo(() => {
-    let arr = [
+    return [
       {
         default: (
           <Tooltip content={t('ActiveRecordingsTable.CREATE_TOOLTIP')}>
@@ -784,9 +780,7 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
       {
         isSeparator: true,
       },
-    ];
-    if (props.archiveEnabled) {
-      arr.push({
+      {
         default: (
           <Tooltip content={t('ActiveRecordingsTable.ARCHIVE_TOOLTIP')}>
             <Button
@@ -806,10 +800,7 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
           </OverflowMenuDropdownItem>
         ),
         key: 'Archive',
-      });
-    }
-    arr = [
-      ...arr,
+      },
       {
         default: (
           <Tooltip content={t('ActiveRecordingsTable.LABEL_TOOLTIP')}>
@@ -893,7 +884,6 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
         key: 'Analyze',
       },
     ];
-    return arr;
   }, [
     t,
     handleDeleteButton,
@@ -906,7 +896,6 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
     props.handleSync,
     props.handleAnalyze,
     props.actionLoadings,
-    props.archiveEnabled,
     props.checkedIndices,
   ]);
 
