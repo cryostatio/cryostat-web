@@ -19,2334 +19,6 @@
  */
 
 export interface paths {
-  '/api/beta/audit/export': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Export Revisions */
-    get: {
-      parameters: {
-        query?: {
-          endTime?: number;
-          startTime?: number;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': unknown;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/audit/revisions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get Revisions */
-    get: {
-      parameters: {
-        query?: {
-          endTime?: number;
-          page?: number;
-          pageSize?: number;
-          startTime?: number;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['RevisionsResponse'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/audit/revisions/{rev}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get Revision Detail */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          rev: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['RevisionDetail'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/audit/target_lineage/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Target Lineage By Jvm Id */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['DiscoveryNode'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/audit/targets/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Target By Jvm Id */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Target'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/auth/check': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Check if the caller is authorized for the given permission. */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            permission?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['PermissionResponse'];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/auth/mapping': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Return the permission mappings for the current user */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['MappingResponse'][];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/auth/permissions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Return an exhaustive list of permissions known to Cryostat */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Permission'][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/fs/heapdumps': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Fs Heap Dumps */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedHeapDumpDirectory'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/fs/heapdumps/{jvmId}/{heapDumpId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Heap Dump By Path */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          heapDumpId: string;
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/fs/threaddumps': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Fs Thread Dumps */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedThreadDumpDirectory'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/fs/threaddumps/{jvmId}/{threadDumpId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Thread Dump */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-          threadDumpId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/fs/unified-logs': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Fs Unified Logs */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedUnifiedLogDirectory'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/fs/unified-logs/{jvmId}/{logId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Unified Log By Path */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-          logId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    /** Patch Fs Unified Log Metadata */
-    patch: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-          logId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['MetadataBody'];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLog'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    trace?: never;
-  };
-  '/api/beta/diagnostics/heapdump/download/{encodedKey}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Handle Heap Dumps Storage Download */
-    get: {
-      parameters: {
-        query?: {
-          filename?: string;
-        };
-        header?: never;
-        path: {
-          encodedKey: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': unknown;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/heapdump/upload/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Upload Heap Dump */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            /** Format: binary */
-            heapDump?: string;
-            jobId?: string;
-            /**
-             * @description A JSON object of string key-value labels, sent as the raw text of
-             *     the form field.
-             * @example {"key":"value"}
-             */
-            labels?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{jvmId}/heapdump/{heapDumpId}/analyze': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Analyze Heap Dump */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          heapDumpId: string;
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': unknown;
-          };
-        };
-        /** @description Heap dump analysis accepted; the body is the job ID */
-        202: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{jvmId}/threaddump/{threadDumpId}/analyze': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Analyze Thread Dump */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-          threadDumpId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ThreadDumpAnalysis'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/gc': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Initiate a garbage collection on the specified target
-     * @description Request the remote target to perform a garbage collection. The target JVM is free to ignore this
-     *     request. This is generally equivalent to a System.gc() call made within the target JVM.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/heapdump': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get Heap Dumps */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['HeapDump'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /**
-     * Initiates a heap dump on the specified target
-     * @description Request the remote target to perform a heap dump.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description Heap dump requested; the body is the job ID */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/heapdump/{heapDumpId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Heap Dump */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          heapDumpId: string;
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/threaddump': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get Thread Dumps */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ThreadDump'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /** Thread Dump */
-    post: {
-      parameters: {
-        query?: {
-          format?: string;
-        };
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description Thread dump requested; the body is the job ID */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/threaddump/{threadDumpId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Thread Dump */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-          threadDumpId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/unified-logging': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Unified Logging Status */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLogStatus'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /** Enable Unified Logging */
-    post: {
-      parameters: {
-        query?: {
-          decorators?: string;
-          what?: string;
-        };
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLog'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    /** Disable Unified Logging */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    /** Reconfigure Unified Logging */
-    patch: {
-      parameters: {
-        query?: {
-          decorators?: string;
-          what?: string;
-        };
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLog'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/unified-logging/pull': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Pull Unified Log */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLog'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/unified-logs': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Unified Logs */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLog'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/targets/{targetId}/unified-logs/{logId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Download Unified Log */
-    get: {
-      parameters: {
-        query?: {
-          filename?: string;
-        };
-        header?: never;
-        path: {
-          logId: string;
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': unknown;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    /** Delete Unified Log */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          logId: string;
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    /** Patch Unified Log Metadata */
-    patch: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          logId: string;
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['MetadataBody'];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['UnifiedLog'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    trace?: never;
-  };
-  '/api/beta/diagnostics/threaddump/download/{encodedKey}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Handle Thread Dumps Storage Download */
-    get: {
-      parameters: {
-        query?: {
-          filename?: string;
-        };
-        header?: never;
-        path: {
-          encodedKey: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': unknown;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/diagnostics/unified-logs/download/{encodedKey}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Handle Unified Log Storage Download */
-    get: {
-      parameters: {
-        query?: {
-          filename?: string;
-        };
-        header?: never;
-        path: {
-          encodedKey: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': unknown;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/discovery/credential_exists': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Check if a Credential already exists with an identical MatchExpression script. */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            script?: string;
-          };
-          'multipart/form-data': {
-            script?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Credential'];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/fs/recordings': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List all archived recordings grouped by target */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedRecordingDirectory'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/fs/recordings/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List all archived recordings belonging to the specified target */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedRecordingDirectory'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/fs/recordings/{jvmId}/{filename}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete an archived recording by name belonging to the specified target */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          filename: string;
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/recording_analytics/{jvmId}/{filename}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Execute Query */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          filename: string;
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            query?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': string[][];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/recording_synthesis/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Synthesize */
-    post: {
-      parameters: {
-        query: {
-          autoanalyze?: boolean;
-          fromTimestamp: number;
-          tag?: string;
-          toTimestamp: number;
-        };
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedRecording'];
-          };
-        };
-        /** @description Recording synthesis accepted; the body is the job ID */
-        202: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/recordings/{connectUrl}/{filename}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete an archived recording belonging to the specified target */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          /** @description the connection URL associated with the target */
-          connectUrl: string;
-          filename: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/recordings/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List archived recordings belonging to the specified target */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ArchivedRecording'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /**
-     * Upload a JFR binary file to archives, associated with a particular target
-     * @description Upload a JFR binary file into the archives, associating the archived recording with a particular
-     *     target JVM. This is primarily used by the Cryostat Agent for pushing harvested recording files.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            /**
-             * @description A JSON object of string key-value labels, sent as the raw text of
-             *     the form field.
-             * @example {"key":"value"}
-             */
-            labels?: string;
-            /** Format: int32 */
-            maxFiles?: number;
-            /** Format: binary */
-            recording?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   '/api/beta/targets/{jvmId}/recordings/{filename}/view': {
     parameters: {
       query?: never;
@@ -2459,918 +131,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/beta/targets/{jvmId}/smart_triggers/sync': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Sync Recordings */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'text/plain': string;
-        };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{targetId}/async-profiler': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List existing async-profiler profiles on the specified target */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['AsyncProfile'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /** Create a new async-profiler profile on the specified target */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['StartProfileRequest'];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{targetId}/async-profiler/status': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get specified target's async-profiler status */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['AsyncProfilerStatus'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{targetId}/async-profiler/{profileId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Download an async-profiler binary file in JFR format */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          profileId: string;
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/octet-stream': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    /** Delete an async-profiler profile from the specified target */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          profileId: string;
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{targetId}/smart_triggers': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Retrieve all currently active Smart Triggers for a target */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['SmartTrigger'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /**
-     * Define a new Smart Trigger for a target
-     * @description Define a new Smart Trigger. A custom trigger definition must consist of both an expression
-     *     that defines the overall trigger condition and the name of an event template that is used
-     *     for the JFR Recording. The entire trigger expression must be enclosed in square brackets,
-     *     with the recording template name specified after a ~. For an example definition:
-     *     [ProcessCpuLoad > 0.2 ; TargetDuration > duration("30s")]~profile
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            definition?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{targetId}/smart_triggers/{uuid}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /**
-     * Delete a currently active Smart Trigger for a target
-     * @description Delete an active Smart Trigger. A custom trigger definition must consist of both an expression
-     *     that defines the overall trigger condition and the name of an event template that is used
-     *     for the JFR Recording. The entire trigger expression must be enclosed in square brackets,
-     *     with the recording template name specified after a ~. For an example definition:
-     *     [ProcessCpuLoad > 0.2 ; TargetDuration > duration("30s")]~profile
-     */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-          uuid: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.1/metrics/reports': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Retrieve the latest aggregate report data
-     * @description Retrieve the latest aggregate report data across all targets with recent automated analysis reports
-     *     scores. These are multi-dimensional metrics in Prometheus format.
-     */
-    get: {
-      parameters: {
-        query?: {
-          minScore?: number;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string[];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.1/metrics/reports/{jvmId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Retrieve the latest aggregate report data for the specified target
-     * @description Retrieve the latest aggregate report data for a given target's recent automated analysis reports
-     *     scores. These are multi-dimensional metrics in Prometheus format.
-     */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.1/reports_rules': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Report Rules */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ReportRule'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.1/targets/{targetId}/reports': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Retrieve current automated analysis report for a target
-     * @description Get the current cached automated analysis report for the specified target, if any. If no such
-     *     report currently exists for the specified target then the response will be an HTTP 404 Not Found,
-     *     and automated analysis report generation will not be triggered.
-     */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': {
-              [key: string]: components['schemas']['AnalysisResult'];
-            };
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    /**
-     * Perform "target analysis" on the specified target
-     * @description Composite action that 1) creates a Snapshot active recording on the specified target, 2) archives
-     *     that Snapshot immediately, 3) performs automated analysis report generation on the archived file.
-     *     The response will include a Location header pointing the client to an endpoint where the report can
-     *     be retrieved, which may require the client to wait for a Job UUID notification.
-     */
-    post: {
-      parameters: {
-        query?: {
-          clean?: boolean;
-        };
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description Target analysis accepted; the body is the job ID */
-        202: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.2/discovery/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Publish updated target discovery information
-     * @description Using its plugin ID and current token, a discovery plugin uses this endpoint to publish a JSON
-     *     request body containing a list of discovery nodes. The discovery plugin itself is a Realm node in
-     *     the overall discovery tree, so the published list of nodes here will replace the plugin Realm
-     *     node's list of children.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: {
-          'Cryostat-Discovery-Authentication'?: string;
-        };
-        path: {
-          id: components['schemas']['UUID'];
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['DiscoveryPublicationRequest'];
-        };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.3/discovery/agents': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Register and publish a Cryostat Agent
-     * @description Register a Cryostat Agent as a discovery plugin, create its associated Stored Credential, and
-     *     publish its target nodes in one request. This endpoint is intentionally Agent-specific; the
-     *     general Discovery Plugin registration and publication endpoints remain available for other
-     *     Discovery Plugin implementations.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['AgentRegistrationRequest'];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['PluginRegistration'];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4.3/targets/{targetId}/recordings_sync': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Resynchronize active recordings on the specified target
-     * @description Reconcile Cryostat's active recording model with the recordings present on the target.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          targetId: number;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description Active recordings synchronized */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4/activedownload/{id}': {
+  '/api/v5/active-download/{id}': {
     parameters: {
       query?: never;
       header?: never;
@@ -3389,7 +150,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -3428,7 +189,271 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/auth': {
+  '/api/v5/audit/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Export Revisions */
+    get: {
+      parameters: {
+        query?: {
+          endTime?: number;
+          startTime?: number;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/audit/revisions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Revisions */
+    get: {
+      parameters: {
+        query?: {
+          endTime?: number;
+          page?: number;
+          pageSize?: number;
+          startTime?: number;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['RevisionsResponse'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/audit/revisions/{rev}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Revision Detail */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          rev: number;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['RevisionDetail'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/audit/target-lineage/{jvmId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Target Lineage By Jvm Id */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['DiscoveryNode'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/audit/targets/{jvmId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Target By Jvm Id */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Target'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/auth': {
     parameters: {
       query?: never;
       header?: never;
@@ -3472,7 +497,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/credentials': {
+  '/api/v5/credentials': {
     parameters: {
       query?: never;
       header?: never;
@@ -3582,7 +607,76 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/credentials/test/{targetId}': {
+  '/api/v5/credentials/check-exists': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Check if a Credential already exists with an identical MatchExpression
+     *             script.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            script?: string;
+          };
+          'multipart/form-data': {
+            script?: string;
+          };
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Credential'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/credentials/test/{targetId}': {
     parameters: {
       query?: never;
       header?: never;
@@ -3597,7 +691,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          targetId: number;
+          targetId: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -3648,7 +742,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/credentials/{id}': {
+  '/api/v5/credentials/{id}': {
     parameters: {
       query?: never;
       header?: never;
@@ -3666,7 +760,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -3705,7 +799,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -3739,18 +833,333 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/discovery': {
+  '/api/v5/diagnostics/heap-dump': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /** Retrieve the entire discovery tree. */
+    /** List Heap Dumps */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ArchivedHeapDumpDirectory'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/diagnostics/heap-dump/download/{encodedKey}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Handle Heap Dumps Storage Download */
     get: {
       parameters: {
         query?: {
-          mergeRealms?: boolean;
+          filename?: string;
+        };
+        header?: never;
+        path: {
+          encodedKey: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/diagnostics/thread-dump': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Thread Dumps */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ArchivedThreadDumpDirectory'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/diagnostics/thread-dump/download/{encodedKey}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Handle Thread Dumps Storage Download */
+    get: {
+      parameters: {
+        query?: {
+          filename?: string;
+        };
+        header?: never;
+        path: {
+          encodedKey: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/diagnostics/unified-logs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Unified Logs */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ArchivedUnifiedLogDirectory'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/diagnostics/unified-logs/download/{encodedKey}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Handle Unified Log Storage Download */
+    get: {
+      parameters: {
+        query?: {
+          filename?: string;
+        };
+        header?: never;
+        path: {
+          encodedKey: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/discovery/plugins': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List currently registered discovery plugins
+     * @description Retrieve a list of currently registered discovery plugins only, not including their subtrees.
+     */
+    get: {
+      parameters: {
+        query?: {
+          realm?: string;
         };
         header?: never;
         path?: never;
@@ -3764,7 +1173,7 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['DiscoveryNode'];
+            'application/json': components['schemas']['DiscoveryPlugin_Flat'][];
           };
         };
         /** @description Not Authorized */
@@ -3800,7 +1209,7 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/json': components['schemas']['PluginRegistrationRequest'];
+          'application/json': components['schemas']['JsonObject'];
         };
       };
       responses: {
@@ -3842,7 +1251,74 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/discovery/{id}': {
+  '/api/v5/discovery/plugins/agent': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Register and publish a Cryostat Agent
+     * @description Register a Cryostat Agent as a discovery plugin, create its associated Stored Credential, and
+     *     publish its target nodes in one request. This endpoint is intentionally Agent-specific; the
+     *     general Discovery Plugin registration and publication endpoints remain available for other
+     *     Discovery Plugin implementations.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['AgentRegistration'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['PluginRegistration'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/discovery/plugins/registration-check/{id}': {
     parameters: {
       query?: never;
       header?: never;
@@ -3891,154 +1367,6 @@ export interface paths {
       };
     };
     put?: never;
-    /**
-     * Publish updated target discovery information
-     * @description Using its plugin ID and current token, a discovery plugin uses this endpoint to publish a JSON
-     *     request body containing a list of discovery nodes. The discovery plugin itself is a Realm node in
-     *     the overall discovery tree, so the published list of nodes here will replace the plugin Realm
-     *     node's list of children.
-     */
-    post: {
-      parameters: {
-        query?: never;
-        header?: {
-          'Cryostat-Discovery-Authentication'?: string;
-        };
-        path: {
-          id: components['schemas']['UUID'];
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['DiscoveryNodeRequest'][];
-        };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    /**
-     * Delete the given plugin's registration
-     * @description Delete the plugin's registration along with its discovery Realm node and all of its children. This
-     *     is used when a discovery plugin is shutting down.
-     */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: {
-          'Cryostat-Discovery-Authentication'?: string;
-        };
-        path: {
-          id: components['schemas']['UUID'];
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4/discovery_plugins': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * List currently registered discovery plugins
-     * @description Retrieve a list of currently registered discovery plugins only, not including their subtrees.
-     */
-    get: {
-      parameters: {
-        query?: {
-          realm?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['DiscoveryPlugin_Flat'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
     post?: never;
     delete?: never;
     options?: never;
@@ -4046,7 +1374,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/discovery_plugins/{id}': {
+  '/api/v5/discovery/plugins/{id}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4096,13 +1424,174 @@ export interface paths {
     };
     put?: never;
     post?: never;
+    /**
+     * Delete the given plugin's registration
+     * @description Delete the plugin's registration along with its discovery Realm node and all of its children. This
+     *     is used when a discovery plugin is shutting down.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: {
+          'Cryostat-Discovery-Authentication'?: string;
+        };
+        path: {
+          id: components['schemas']['UUID'];
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/discovery/plugins/{id}/publish': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Publish updated target discovery information
+     * @description Using its plugin ID and current token, a discovery plugin uses this endpoint to publish a JSON
+     *     request body containing a list of discovery nodes. The discovery plugin itself is a Realm node in
+     *     the overall discovery tree, so the published list of nodes here will replace the plugin Realm
+     *     node's list of children.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: {
+          'Cryostat-Discovery-Authentication'?: string;
+        };
+        path: {
+          id: components['schemas']['UUID'];
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['DiscoveryPublication'];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
     delete?: never;
     options?: never;
     head?: never;
     patch?: never;
     trace?: never;
   };
-  '/api/v4/download/{encodedKey}': {
+  '/api/v5/discovery/tree': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Retrieve the entire discovery tree. */
+    get: {
+      parameters: {
+        query?: {
+          mergeRealms?: boolean;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['DiscoveryNode'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/download/{encodedKey}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4160,7 +1649,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/event_templates': {
+  '/api/v5/event-templates': {
     parameters: {
       query?: never;
       header?: never;
@@ -4188,7 +1677,7 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['TemplateDTO'][];
+            'application/json': components['schemas']['Template'][];
           };
         };
         /** @description Not Authorized */
@@ -4234,7 +1723,7 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['TemplateDTO'];
+            'application/json': components['schemas']['Template'];
           };
         };
         /** @description Bad Request */
@@ -4266,7 +1755,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/event_templates/{templateName}': {
+  '/api/v5/event-templates/{templateName}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4320,7 +1809,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/event_templates/{templateType}': {
+  '/api/v5/event-templates/{templateType}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4345,7 +1834,7 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['TemplateDTO'][];
+            'application/json': components['schemas']['Template'][];
           };
         };
         /** @description Not Authorized */
@@ -4372,7 +1861,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/event_templates/{templateType}/{templateName}': {
+  '/api/v5/event-templates/{templateType}/{templateName}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4429,7 +1918,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/grafana/{encodedKey}': {
+  '/api/v5/grafana/{encodedKey}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4452,9 +1941,13 @@ export interface paths {
         };
         cookie?: never;
       };
-      requestBody?: never;
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
       responses: {
-        /** @description Grafana upload requested; the body is the job ID */
+        /** @description OK */
         200: {
           headers: {
             [name: string]: unknown;
@@ -4462,6 +1955,13 @@ export interface paths {
           content: {
             'text/plain': string;
           };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -4485,19 +1985,14 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/grafana_dashboard_url': {
+  '/api/v5/jmc-agent/probe-templates': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /**
-     * Return the URL which users can visit to access the associated Grafana dashboard instance.
-     * @description Returns the URL for the associated Grafana dashboard instance. If there is an internally-accessible
-     *     (for Cryostat) URL and an externally-accessible URL (for users) URL, the externally-accessible URL
-     *     is preferred. If neither are configured then the response is an HTTP 400 Bad Request.
-     */
+    /** List defined probe templates */
     get: {
       parameters: {
         query?: never;
@@ -4513,37 +2008,103 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['DashboardUrl'];
+            'application/json': components['schemas']['ProbeTemplateResponse'][];
           };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
       };
     };
     put?: never;
-    post?: never;
+    /**
+     * Create a probe template
+     * @description Create a probe template. This requires a probe template file upload in XML format. See
+     *         https://github.com/openjdk/jmc/blob/master/agent/README.md and
+     *         https://github.com/openjdk/jmc/blob/master/agent/src/main/resources/org/openjdk/jmc/agent/impl/jfrprobes_schema.xsd
+     *         for more information about this file format.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            name?: string;
+            /** Format: binary */
+            probeTemplate?: string;
+          };
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ProbeTemplate'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
     delete?: never;
     options?: never;
     head?: never;
     patch?: never;
     trace?: never;
   };
-  '/api/v4/grafana_datasource_url': {
+  '/api/v5/jmc-agent/probe-templates/{probeTemplateName}': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /**
-     * Return the URL to the associated jfr-datasource instance.
-     * @description Returns the URL for the jfr-datasource instance which Cryostat is configured to use. This datasource
-     *     accepts JFR file uploads from Cryostat and allows the Grafana dashboard to perform queries on the
-     *     data within the recording file.
-     */
+    /** Get a specific probe template */
     get: {
       parameters: {
         query?: never;
         header?: never;
-        path?: never;
+        path: {
+          probeTemplateName: string;
+        };
         cookie?: never;
       };
       requestBody?: never;
@@ -4554,20 +2115,68 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['DatasourceUrl'];
+            'application/xml': string;
           };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
       };
     };
     put?: never;
     post?: never;
-    delete?: never;
+    /** Delete the specified probe template */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          probeTemplateName: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
     options?: never;
     head?: never;
     patch?: never;
     trace?: never;
   };
-  '/api/v4/logout': {
+  '/api/v5/logout': {
     parameters: {
       query?: never;
       header?: never;
@@ -4608,7 +2217,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/matchExpressions': {
+  '/api/v5/match-expressions': {
     parameters: {
       query?: never;
       header?: never;
@@ -4716,7 +2325,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/matchExpressions/{id}': {
+  '/api/v5/match-expressions/{id}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4729,7 +2338,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -4768,126 +2377,25 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/probes': {
+  '/api/v5/metrics/reports': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /** List defined probe templates */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ProbeTemplateResponse'][];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
     /**
-     * Create a probe template
-     * @description Create a probe template. This requires a probe template file upload in XML format. See
-     *         https://github.com/openjdk/jmc/blob/master/agent/README.md and
-     *         https://github.com/openjdk/jmc/blob/master/agent/src/main/resources/org/openjdk/jmc/agent/impl/jfrprobes_schema.xsd
-     *         for more information about this file format.
+     * Retrieve the latest aggregate report data
+     * @description Retrieve the latest aggregate report data across all targets with recent automated analysis reports
+     *     scores. These are multi-dimensional metrics in Prometheus format.
      */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            name?: string;
-            /** Format: binary */
-            probeTemplate?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ProbeTemplate'];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v4/probes/{probeTemplateName}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get a specific probe template */
     get: {
       parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          probeTemplateName: string;
+        query?: {
+          minScore?: number;
         };
+        header?: never;
+        path?: never;
         cookie?: never;
       };
       requestBody?: never;
@@ -4898,7 +2406,7 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/xml': string;
+            'text/plain': string[];
           };
         };
         /** @description Not Authorized */
@@ -4919,47 +2427,13 @@ export interface paths {
     };
     put?: never;
     post?: never;
-    /** Delete the specified probe template */
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          probeTemplateName: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
     trace?: never;
   };
-  '/api/v4/recordings': {
+  '/api/v5/metrics/reports/{jvmId}': {
     parameters: {
       query?: never;
       header?: never;
@@ -4967,14 +2441,17 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * List all archived recordings
-     * @description List all archived recordings from all targets, including (re-)uploaded files.
+     * Retrieve the latest aggregate report data for the specified target
+     * @description Retrieve the latest aggregate report data for a given target's recent automated analysis reports
+     *     scores. These are multi-dimensional metrics in Prometheus format.
      */
     get: {
       parameters: {
         query?: never;
         header?: never;
-        path?: never;
+        path: {
+          jvmId: string;
+        };
         cookie?: never;
       };
       requestBody?: never;
@@ -4985,7 +2462,7 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['ArchivedRecording'][];
+            'text/plain': string;
           };
         };
         /** @description Not Authorized */
@@ -5005,6 +2482,72 @@ export interface paths {
       };
     };
     put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/recordings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List all archived recordings grouped by target */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ArchivedRecordingDirectory'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/recordings/uploads': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /**
      * Upload a JFR binary file to archives
      * @description (Re-)upload a JFR binary file into the archives. This allows for the restoration of archived files
@@ -5022,12 +2565,7 @@ export interface paths {
       requestBody: {
         content: {
           'application/x-www-form-urlencoded': {
-            /**
-             * @description A JSON object of string key-value labels, sent as the raw text of
-             *     the form field.
-             * @example {"key":"value"}
-             */
-            labels?: string;
+            labels?: components['schemas']['JsonObject'];
             /** Format: binary */
             recording?: string;
           };
@@ -5074,7 +2612,114 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/recordings/{filename}': {
+  '/api/v5/recordings/{jvmId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List archived recordings belonging to the specified target */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ArchivedRecording'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /**
+     * Upload a JFR binary file to archives, associated with a particular target
+     * @description Upload a JFR binary file into the archives, associating the archived recording with a particular
+     *     target JVM. This is primarily used by the Cryostat Agent for pushing harvested recording files.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            labels?: components['schemas']['JsonObject'];
+            /** Format: int32 */
+            maxFiles?: number;
+            /** Format: binary */
+            recording?: string;
+          };
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/recordings/{jvmId}/{filename}': {
     parameters: {
       query?: never;
       header?: never;
@@ -5084,16 +2729,15 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /**
-     * Delete an archived recording by filename
-     * @deprecated
-     */
+    /** Delete an archived recording belonging to the specified target */
     delete: {
       parameters: {
         query?: never;
         header?: never;
         path: {
           filename: string;
+          /** @description the target JVM ID */
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -5127,7 +2771,123 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/reports/{encodedKey}': {
+  '/api/v5/recordings/{jvmId}/{filename}/analytics': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Execute Query */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          filename: string;
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            query?: string;
+          };
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': string[][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/reports/rules': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Report Rules */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ReportRule'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/reports/{encodedKey}': {
     parameters: {
       query?: never;
       header?: never;
@@ -5155,7 +2915,11 @@ export interface paths {
         };
         cookie?: never;
       };
-      requestBody?: never;
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
       responses: {
         /** @description OK */
         200: {
@@ -5164,15 +2928,6 @@ export interface paths {
           };
           content: {
             'application/json': unknown;
-          };
-        };
-        /** @description Report generation accepted; the body is the job ID */
-        202: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
           };
         };
         /** @description Not Authorized */
@@ -5199,7 +2954,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/rules': {
+  '/api/v5/rules': {
     parameters: {
       query?: never;
       header?: never;
@@ -5252,7 +3007,7 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/json': components['schemas']['RuleRequest'];
+          'application/json': components['schemas']['Rule'];
           'application/x-www-form-urlencoded': {
             /** Format: int32 */
             archivalPeriodSeconds?: number;
@@ -5330,20 +3085,20 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/rules/{name}': {
+  '/api/v5/rules/{id}': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /** Get an Automated Rule by name */
+    /** Get an Automated Rule by id */
     get: {
       parameters: {
         query?: never;
         header?: never;
         path: {
-          name: string;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -5376,7 +3131,7 @@ export interface paths {
     };
     put?: never;
     post?: never;
-    /** Delete an Automated Rule by name */
+    /** Delete an Automated Rule */
     delete: {
       parameters: {
         query?: {
@@ -5384,7 +3139,7 @@ export interface paths {
         };
         header?: never;
         path: {
-          name: string;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -5426,13 +3181,13 @@ export interface paths {
         };
         header?: never;
         path: {
-          name: string;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
       requestBody: {
         content: {
-          'application/json': components['schemas']['RuleUpdateRequest'];
+          'application/json': components['schemas']['JsonObject'];
         };
       };
       responses: {
@@ -5463,7 +3218,7 @@ export interface paths {
     };
     trace?: never;
   };
-  '/api/v4/targets': {
+  '/api/v5/targets': {
     parameters: {
       query?: never;
       header?: never;
@@ -5473,7 +3228,7 @@ export interface paths {
     /**
      * List currently discovered targets
      * @description Get a list of the currently discovered targets. These are essentialy the same as the leaf nodes of
-     *     the discovery tree. See 'GET /api/v4/discovery'.
+     *     the discovery tree. See 'GET /api/v5/discovery'.
      */
     get: {
       parameters: {
@@ -5585,7 +3340,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{id}': {
+  '/api/v5/targets/{id}': {
     parameters: {
       query?: never;
       header?: never;
@@ -5601,7 +3356,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          id: components['schemas']['UUID'];
         };
         cookie?: never;
       };
@@ -5634,18 +3389,33 @@ export interface paths {
     };
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
     /**
-     * Delete the specified target
-     * @description Delete the specified target by ID. Only allows deletion of targets that were defined by the same
-     *     Custom Target discovery API. Other targets must be removed by the discovery mechanisms which
-     *     discovered them.
+     * Delete a custom target by JVM ID
+     * @description Delete a custom target definition by its JVM ID. Only allows deletion of targets that were defined by the
+     *     Custom Target API. Other targets must be removed by the discovery mechanisms which discovered them.
      */
     delete: {
       parameters: {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -5679,7 +3449,1187 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{id}/event_templates': {
+  '/api/v5/targets/{jvmId}/async-profiler': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List existing async-profiler profiles on the specified target */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AsyncProfile'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /** Create a new async-profiler profile on the specified target */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['StartProfileRequest'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': string;
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/async-profiler/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get specified target's async-profiler status */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AsyncProfilerStatus'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/async-profiler/{profileId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Download an async-profiler binary file in JFR format */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+          profileId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/octet-stream': string;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    /** Delete an async-profiler profile from the specified target */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+          profileId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/gc': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Initiate a garbage collection on the specified target
+     * @description Request the remote target to perform a garbage collection. The target JVM is free to ignore this
+     *     request. This is generally equivalent to a System.gc() call made within the target JVM.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/heap-dump': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Heap Dumps */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['HeapDump'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /**
+     * Initiates a heap dump on the specified target
+     * @description Request the remote target to perform a heap dump.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': string;
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/heap-dump/upload': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Upload Heap Dump */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            /** Format: binary */
+            heapDump?: string;
+            jobId?: string;
+            labels?: components['schemas']['JsonObject'];
+          };
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/heap-dump/{heapDumpId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Heap Dump */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          heapDumpId: string;
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/heap-dump/{heapDumpId}/analyze': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Analyze Heap Dump */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          heapDumpId: string;
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/thread-dump': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Thread Dumps */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ThreadDump'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /** Thread Dump */
+    post: {
+      parameters: {
+        query?: {
+          format?: string;
+        };
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': string;
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/thread-dump/{threadDumpId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete Thread Dump */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+          threadDumpId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/thread-dump/{threadDumpId}/analyze': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Analyze Thread Dump */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+          threadDumpId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ThreadDumpAnalysis'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/unified-logging': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Unified Logging Status */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UnifiedLogStatus'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /** Enable Unified Logging */
+    post: {
+      parameters: {
+        query?: {
+          decorators?: string;
+          what?: string;
+        };
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UnifiedLog'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    /** Disable Unified Logging */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    /** Reconfigure Unified Logging */
+    patch: {
+      parameters: {
+        query?: {
+          decorators?: string;
+          what?: string;
+        };
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UnifiedLog'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/unified-logs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Unified Logs */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UnifiedLog'][];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/unified-logs/pull': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Pull Unified Log */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UnifiedLog'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/diagnostics/unified-logs/{logId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Download Unified Log */
+    get: {
+      parameters: {
+        query?: {
+          filename?: string;
+        };
+        header?: never;
+        path: {
+          jvmId: string;
+          logId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    /** Delete Unified Log */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+          logId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    /** Patch Unified Log Metadata */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+          logId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['MetadataBody'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UnifiedLog'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/event-templates': {
     parameters: {
       query?: never;
       header?: never;
@@ -5697,7 +4647,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -5736,7 +4686,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{id}/event_templates/{templateType}/{templateName}': {
+  '/api/v5/targets/{jvmId}/event-templates/{templateType}/{templateName}': {
     parameters: {
       query?: never;
       header?: never;
@@ -5752,7 +4702,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
           templateName: string;
           templateType: components['schemas']['TemplateType'];
         };
@@ -5793,7 +4743,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{id}/events': {
+  '/api/v5/targets/{jvmId}/events': {
     parameters: {
       query?: never;
       header?: never;
@@ -5814,7 +4764,7 @@ export interface paths {
         };
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -5853,7 +4803,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{id}/probes': {
+  '/api/v5/targets/{jvmId}/jmc-agent/probes': {
     parameters: {
       query?: never;
       header?: never;
@@ -5866,7 +4816,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -5905,7 +4855,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -5939,7 +4889,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{id}/probes/{probeTemplateName}': {
+  '/api/v5/targets/{jvmId}/jmc-agent/probes/{probeTemplateName}': {
     parameters: {
       query?: never;
       header?: never;
@@ -5957,7 +4907,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          id: number;
+          jvmId: string;
           probeTemplateName: string;
         };
         cookie?: never;
@@ -5993,7 +4943,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{targetId}/recordingOptions': {
+  '/api/v5/targets/{jvmId}/recording-options': {
     parameters: {
       query?: never;
       header?: never;
@@ -6009,7 +4959,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          targetId: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -6058,7 +5008,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          targetId: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -6101,7 +5051,7 @@ export interface paths {
     };
     trace?: never;
   };
-  '/api/v4/targets/{targetId}/recordings': {
+  '/api/v5/targets/{jvmId}/recordings': {
     parameters: {
       query?: never;
       header?: never;
@@ -6118,7 +5068,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          targetId: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -6164,7 +5114,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          targetId: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -6172,7 +5122,6 @@ export interface paths {
         content: {
           'application/x-www-form-urlencoded': {
             archiveOnStop?: boolean | null;
-            asprofEvents?: string[] | null;
             /** Format: int64 */
             duration?: number | null;
             events?: string;
@@ -6228,7 +5177,180 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{targetId}/recordings/{remoteId}': {
+  '/api/v5/targets/{jvmId}/recordings-sync': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Resynchronize active recordings on the specified target
+     * @description Reconcile Cryostat's active recording model with the recordings present on the target.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Active recordings synchronized */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/recordings/snapshot': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create a JFR Snapshot on the specified target */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['LinkedRecordingDescriptor'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/recordings/synthesis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Synthesize */
+    post: {
+      parameters: {
+        query: {
+          autoanalyze?: boolean;
+          fromTimestamp: number;
+          tag?: string;
+          toTimestamp: number;
+        };
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/recordings/{remoteId}': {
     parameters: {
       query?: never;
       header?: never;
@@ -6247,8 +5369,8 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
+          jvmId: string;
           remoteId: number;
-          targetId: number;
         };
         cookie?: never;
       };
@@ -6291,8 +5413,8 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
+          jvmId: string;
           remoteId: number;
-          targetId: number;
         };
         cookie?: never;
       };
@@ -6333,18 +5455,18 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
+          jvmId: string;
           remoteId: number;
-          targetId: number;
         };
         cookie?: never;
       };
       requestBody: {
         content: {
-          'text/plain': string;
+          'application/json': components['schemas']['HttpServerResponse'];
         };
       };
       responses: {
-        /** @description Recording archival requested; the body is the job ID for save */
+        /** @description OK */
         200: {
           headers: {
             [name: string]: unknown;
@@ -6352,13 +5474,6 @@ export interface paths {
           content: {
             'text/plain': string;
           };
-        };
-        /** @description Recording stopped; the response has no body */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -6378,7 +5493,7 @@ export interface paths {
     };
     trace?: never;
   };
-  '/api/v4/targets/{targetId}/recordings/{remoteId}/upload': {
+  '/api/v5/targets/{jvmId}/recordings/{remoteId}/upload': {
     parameters: {
       query?: never;
       header?: never;
@@ -6397,14 +5512,18 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
+          jvmId: string;
           remoteId: number;
-          targetId: number;
         };
         cookie?: never;
       };
-      requestBody?: never;
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
       responses: {
-        /** @description Grafana upload requested; the body is the job ID */
+        /** @description OK */
         200: {
           headers: {
             [name: string]: unknown;
@@ -6412,6 +5531,13 @@ export interface paths {
           content: {
             'text/plain': string;
           };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -6435,7 +5561,121 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{targetId}/reports/{recordingId}': {
+  '/api/v5/targets/{jvmId}/reports': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Retrieve current automated analysis report for a target
+     * @description Get the current cached automated analysis report for the specified target, if any. If no such
+     *     report currently exists for the specified target then the response will be an HTTP 404 Not Found,
+     *     and automated analysis report generation will not be triggered.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              [key: string]: components['schemas']['AnalysisResult1'];
+            };
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /**
+     * Perform "target analysis" on the specified target
+     * @description Composite action that 1) creates a Snapshot active recording on the specified target, 2) archives
+     *     that Snapshot immediately, 3) performs automated analysis report generation on the archived file.
+     *     The response will include a Location header pointing the client to an endpoint where the report can
+     *     be retrieved, which may require the client to wait for a Job UUID notification.
+     */
+    post: {
+      parameters: {
+        query?: {
+          clean?: boolean;
+        };
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/reports/{recordingId}': {
     parameters: {
       query?: never;
       header?: never;
@@ -6456,12 +5696,16 @@ export interface paths {
         };
         header?: never;
         path: {
+          jvmId: string;
           recordingId: number;
-          targetId: number;
         };
         cookie?: never;
       };
-      requestBody?: never;
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['HttpServerResponse'];
+        };
+      };
       responses: {
         /** @description OK */
         200: {
@@ -6470,15 +5714,6 @@ export interface paths {
           };
           content: {
             'application/json': unknown;
-          };
-        };
-        /** @description Report generation accepted; the body is the job ID */
-        202: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
           };
         };
         /** @description Not Authorized */
@@ -6505,22 +5740,20 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/targets/{targetId}/snapshot': {
+  '/api/v5/targets/{jvmId}/smart-triggers': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    get?: never;
-    put?: never;
-    /** Create a JFR Snapshot on the specified target */
-    post: {
+    /** Retrieve all currently active Smart Triggers for a target */
+    get: {
       parameters: {
         query?: never;
         header?: never;
         path: {
-          targetId: number;
+          jvmId: string;
         };
         cookie?: never;
       };
@@ -6532,8 +5765,64 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': components['schemas']['LinkedRecordingDescriptor'];
+            'application/json': components['schemas']['SmartTrigger'][];
           };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    /**
+     * Define a new Smart Trigger for a target
+     * @description Define a new Smart Trigger. A custom trigger definition must consist of both an expression
+     *     that defines the overall trigger condition and the name of an event template that is used
+     *     for the JFR Recording. The entire trigger expression must be enclosed in square brackets,
+     *     with the recording template name specified after a ~. For an example definition:
+     *     [ProcessCpuLoad > 0.2 ; TargetDuration > duration("30s")]~profile
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            definition?: string;
+          };
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -6557,7 +5846,119 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v4/tls/certs': {
+  '/api/v5/targets/{jvmId}/smart-triggers/sync': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Sync Recordings */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'text/plain': string;
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/smart-triggers/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Delete a currently active Smart Trigger for a target
+     * @description Delete an active Smart Trigger. A custom trigger definition must consist of both an expression
+     *     that defines the overall trigger condition and the name of an event template that is used
+     *     for the JFR Recording. The entire trigger expression must be enclosed in square brackets,
+     *     with the recording template name specified after a ~. For an example definition:
+     *     [ProcessCpuLoad > 0.2 ; TargetDuration > duration("30s")]~profile
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/tls/certs': {
     parameters: {
       query?: never;
       header?: never;
@@ -6701,41 +6102,47 @@ export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
     AgentCredentialRequest: {
-      matchExpression: string;
-      password: string;
-      username: string;
+      matchExpression?: string;
+      password?: string;
+      username?: string;
     };
-    AgentRegistrationRequest: {
-      callback: string;
+    AgentRegistration: {
+      callback?: string;
       context?: {
         [key: string]: string;
       };
-      credential: components['schemas']['AgentCredentialRequest'];
+      credential?: components['schemas']['AgentCredentialRequest'];
       fillStrategy?: components['schemas']['DiscoveryFillStrategy'];
-      nodes?: components['schemas']['DiscoveryNodeRequest'][];
-      realm: string;
+      nodes?: components['schemas']['DiscoveryNode'][];
+      realm?: string;
     };
     AggregateLockInfoResult: {
       /** Format: int64 */
-      count: number;
-      data: string;
+      count?: number;
+      data?: string;
     };
     AggregateMethodResult: {
       /** Format: int64 */
-      count: number;
-      data: string;
+      count?: number;
+      data?: string;
     };
     AggregateStackTraceResult: {
       /** Format: int64 */
-      count: number;
-      data: components['schemas']['StackFrame'][];
+      count?: number;
+      data?: components['schemas']['StackFrame'][];
     };
     AggregateThreadStateResult: {
       /** Format: int64 */
-      count: number;
-      data: components['schemas']['ThreadState'];
+      count?: number;
+      data?: Record<string, never>;
     };
     AnalysisResult: {
+      explanation?: string;
+      resultName?: string;
+      /** Format: int32 */
+      score?: number;
+    };
+    AnalysisResult1: {
       evaluation?: components['schemas']['Evaluation'];
       name?: string;
       /** Format: double */
@@ -6743,11 +6150,6 @@ export interface components {
       topic?: string;
     };
     Annotations: {
-      cryostat: components['schemas']['KeyValue'][];
-      platform: components['schemas']['KeyValue'][];
-    };
-    /** @description Annotations as accepted in request bodies */
-    AnnotationsRequest: {
       cryostat?: {
         [key: string]: string;
       };
@@ -6756,68 +6158,67 @@ export interface components {
       };
     };
     Annotations_Flat: {
-      cryostat: components['schemas']['KeyValue_Flat'][];
-      platform: components['schemas']['KeyValue_Flat'][];
+      cryostat?: {
+        [key: string]: string;
+      };
+      platform?: {
+        [key: string]: string;
+      };
     };
     ApplicationHealth: {
-      build: components['schemas']['BuildInfo'];
-      cryostatVersion: string;
-      dashboardAvailable: boolean;
-      dashboardConfigured: boolean;
-      datasourceAvailable: boolean;
-      datasourceConfigured: boolean;
-      reportsAvailable: boolean;
-      reportsConfigured: boolean;
+      build?: components['schemas']['BuildInfo'];
+      cryostatVersion?: string;
+      services?: components['schemas']['Services'];
     };
     ArchivedHeapDumpDirectory: {
-      heapDumps: components['schemas']['HeapDump'][];
-      jvmId: string;
+      heapDumps?: components['schemas']['HeapDump'][];
+      jvmId?: string;
     };
     ArchivedRecording: {
       /** Format: int64 */
-      archivedTime: number;
-      downloadUrl: string;
-      jvmId: string;
-      metadata: components['schemas']['Metadata'];
-      name: string;
-      reportUrl: string;
+      archivedTime?: number;
+      downloadUrl?: string;
+      jvmId?: string;
+      metadata?: components['schemas']['Metadata'];
+      name?: string;
+      reportUrl?: string;
       /** Format: int64 */
-      size: number;
+      size?: number;
     };
     ArchivedRecordingDirectory: {
-      connectUrl: string;
-      jvmId: string;
-      recordings: components['schemas']['ArchivedRecording'][];
+      jvmId?: string;
+      recordings?: components['schemas']['ArchivedRecording'][];
     };
     ArchivedThreadDumpDirectory: {
-      jvmId: string;
-      threadDumps: components['schemas']['ThreadDump'][];
+      jvmId?: string;
+      threadDumps?: components['schemas']['ThreadDump'][];
     };
     ArchivedUnifiedLogDirectory: {
-      jvmId: string;
-      unifiedLogs: components['schemas']['UnifiedLog'][];
+      jvmId?: string;
+      unifiedLogs?: components['schemas']['UnifiedLog'][];
     };
     AsyncProfile: {
       /** Format: int64 */
-      duration: number;
-      id: string;
+      duration?: number;
+      id?: string;
       /** Format: int64 */
-      size: number;
+      size?: number;
       /** Format: int64 */
-      startTime: number;
+      startTime?: number;
     };
     AsyncProfilerStatus: {
-      availableEvents: {
+      availableEvents?: {
         [key: string]: string[];
       };
       currentProfile?: components['schemas']['StartProfileRequest'];
-      status: components['schemas']['ProfilerStatus'];
+      status?: components['schemas']['ProfilerStatus'];
     };
     AuthResponse: {
-      username: string;
+      username?: string;
     };
     BuildInfo: {
       git?: components['schemas']['GitInfo'];
+      gitinfo?: components['schemas']['GitInfo'];
     };
     /** @enum {string} */
     ContentType:
@@ -6834,26 +6235,18 @@ export interface components {
       | 'CLASS'
       | 'PERCENTAGE';
     Credential: {
-      /** Format: int64 */
-      id?: number;
+      id: components['schemas']['UUID'];
       matchExpression: components['schemas']['MatchExpression'];
       password: string;
       username: string;
     };
     CredentialMatchResult: {
-      /** Format: int64 */
-      id: number;
-      matchExpression: components['schemas']['MatchExpression'];
-      targets: components['schemas']['Target'][];
+      id?: components['schemas']['UUID'];
+      matchExpression?: components['schemas']['MatchExpression'];
+      targets?: components['schemas']['Target'][];
     };
     /** @enum {string} */
     CredentialTestResult: 'SUCCESS' | 'FAILURE' | 'NA';
-    DashboardUrl: {
-      grafanaDashboardUrl: string;
-    };
-    DatasourceUrl: {
-      grafanaDatasourceUrl: string;
-    };
     /**
      * Format: date
      * @example 2022-03-10
@@ -6875,29 +6268,19 @@ export interface components {
     DiscoveryFillStrategy: 'NONE' | 'KUBERNETES';
     DiscoveryNode: {
       children?: components['schemas']['DiscoveryNode'][];
-      /** Format: int64 */
-      id?: number;
-      labels: components['schemas']['KeyValue'][];
-      name: string;
-      nodeType: string;
-      target?: components['schemas']['Target'];
-    };
-    /** @description A discovery node as accepted in request bodies */
-    DiscoveryNodeRequest: {
-      children?: components['schemas']['DiscoveryNodeRequest'][];
-      /** Format: int64 */
-      id?: number;
+      id: components['schemas']['UUID'];
       labels: {
         [key: string]: string;
       };
       name: string;
       nodeType: string;
-      target?: components['schemas']['TargetRequest'];
+      target?: components['schemas']['Target'];
     };
     DiscoveryNode_Flat: {
-      /** Format: int64 */
-      id?: number;
-      labels: components['schemas']['KeyValue_Flat'][];
+      id: components['schemas']['UUID'];
+      labels: {
+        [key: string]: string;
+      };
       name: string;
       nodeType: string;
       target?: components['schemas']['Target_Flat'];
@@ -6916,13 +6299,13 @@ export interface components {
       id: components['schemas']['UUID'];
       realm: components['schemas']['DiscoveryNode_Flat'];
     };
-    DiscoveryPublicationRequest: {
+    DiscoveryPublication: {
       context?: {
         [key: string]: string;
       } | null;
       /** @enum {string|null} */
       fillStrategy?: components['schemas']['DiscoveryFillStrategy'];
-      nodes?: components['schemas']['DiscoveryNodeRequest'][];
+      nodes?: components['schemas']['DiscoveryNode'][];
     };
     /**
      * Format: duration
@@ -6952,6 +6335,12 @@ export interface components {
     };
     /** @enum {string} */
     EventAvailability: 'AVAILABLE' | 'ENABLED' | 'DISABLED' | 'NONE' | 'UNKNOWN';
+    ExternalService: {
+      available?: boolean;
+      configured?: boolean;
+      /** Format: uri */
+      url?: string;
+    };
     Field: {
       contentType?: components['schemas']['ContentType'];
       converter?: string;
@@ -6965,14 +6354,24 @@ export interface components {
       hash?: string;
     };
     HeapDump: {
-      downloadUrl: string;
-      heapDumpId: string;
-      jvmId: string;
+      downloadUrl?: string;
+      heapDumpId?: string;
+      jvmId?: string;
       /** Format: int64 */
-      lastModified: number;
-      metadata: components['schemas']['Metadata'];
+      lastModified?: number;
+      metadata?: components['schemas']['Metadata'];
       /** Format: int64 */
-      size: number;
+      size?: number;
+    };
+    HttpServerResponse: {
+      chunked?: boolean;
+      /** Format: int32 */
+      statusCode?: number;
+      statusMessage?: string;
+    };
+    InternalService: {
+      available?: boolean;
+      configured?: boolean;
     };
     JniInfo: {
       /** Format: int32 */
@@ -6984,43 +6383,30 @@ export interface components {
       /** Format: int64 */
       weakRefsMemory?: number;
     };
-    /**
-     * @description A single entry of a string-to-string map. Cryostat emits such maps as arrays of
-     *     these objects, but accepts them in request bodies as plain JSON objects.
-     */
-    KeyValue: {
-      key: string;
-      value: string;
-    };
-    /**
-     * @description A single entry of a string-to-string map. Cryostat emits such maps as arrays of
-     *     these objects, but accepts them in request bodies as plain JSON objects.
-     */
-    KeyValue_Flat: {
-      key: string;
-      value: string;
-    };
+    JsonObject: {
+      key?: string;
+      value?: unknown;
+    }[];
     LinkedRecordingDescriptor: {
-      archiveOnStop: boolean;
-      continuous: boolean;
-      downloadUrl: string;
+      archiveOnStop?: boolean;
+      continuous?: boolean;
+      downloadUrl?: string;
       /** Format: int64 */
-      duration: number;
+      duration?: number;
+      id?: components['schemas']['UUID'];
       /** Format: int64 */
-      id: number;
+      maxAge?: number;
       /** Format: int64 */
-      maxAge: number;
+      maxSize?: number;
+      metadata?: components['schemas']['Metadata'];
+      name?: string;
       /** Format: int64 */
-      maxSize: number;
-      metadata: components['schemas']['Metadata'];
-      name: string;
+      remoteId?: number;
+      reportUrl?: string;
       /** Format: int64 */
-      remoteId: number;
-      reportUrl: string;
-      /** Format: int64 */
-      startTime: number;
-      state: components['schemas']['RecordingState'];
-      toDisk: boolean;
+      startTime?: number;
+      state?: components['schemas']['RecordingState'];
+      toDisk?: boolean;
     };
     /** @enum {string} */
     Location: 'ENTRY' | 'EXIT' | 'WRAP';
@@ -7032,33 +6418,22 @@ export interface components {
     };
     /** @enum {string} */
     LockOperation: 'LOCKED' | 'WAITING_TO_LOCK' | 'WAITING_ON' | 'PARKING' | 'ELIMINATED';
-    MappingResponse: {
-      permission: components['schemas']['Permission'];
-      response: components['schemas']['PermissionResponse'];
+    MatchExpression: {
+      id: components['schemas']['UUID'];
+      script: string;
     };
-    /**
-     * @description A Common Expression Language snippet evaluated against a target JVM's properties.
-     * @example true
-     * @example target.alias == 'my-app'
-     */
-    MatchExpression: string;
     MatchedExpression: {
-      expression: string;
-      /** Format: int64 */
-      id?: number;
-      targets: components['schemas']['Target'][];
+      expression?: string;
+      id?: components['schemas']['UUID'];
+      targets?: components['schemas']['Target'][];
     };
     Metadata: {
-      labels: components['schemas']['KeyValue'][];
-    };
-    MetadataBody: {
-      labels: {
+      labels?: {
         [key: string]: string;
       };
     };
-    /** @description Recording metadata as accepted in request bodies */
-    MetadataRequest: {
-      labels: {
+    MetadataBody: {
+      labels?: {
         [key: string]: string;
       };
     };
@@ -7080,29 +6455,16 @@ export interface components {
       name?: string;
       relationKey?: string;
     };
-    Permission: {
-      action: string;
-      resource: string;
-    };
-    PermissionResponse: {
-      authorized: boolean;
-    };
     PluginRegistration: {
-      env: components['schemas']['KeyValue'][];
-      id: string;
-      token: string;
-    };
-    /** @description A discovery plugin registration or registration refresh */
-    PluginRegistrationRequest: {
-      callback: string;
-      /** Format: uuid */
-      id?: components['schemas']['UUID'];
-      realm: string;
+      env?: {
+        [key: string]: string;
+      };
+      id?: string;
       token?: string;
     };
     ProbeResponse: {
       description?: string;
-      name: string;
+      name?: string;
     };
     ProbeTemplate: {
       allowConverter?: boolean;
@@ -7112,120 +6474,84 @@ export interface components {
       fileName?: string;
     };
     ProbeTemplateResponse: {
-      name: string;
-      xml: string;
+      name?: string;
+      xml?: string;
     };
     /** @enum {string} */
     ProfilerStatus: 'STOPPED' | 'RUNNING' | 'UNKNOWN';
     /** @enum {string} */
     RecordingState: 'NEW' | 'DELAYED' | 'RUNNING' | 'STOPPED' | 'CLOSED';
     ReportRule: {
-      id: string;
-      name: string;
-      requiredEvents: {
+      id?: string;
+      name?: string;
+      requiredEvents?: {
         [key: string]: components['schemas']['EventAvailability'];
       };
-      topic: string;
+      topic?: string;
     };
     RequestData: {
-      matchExpression: string;
-      targetIds?: number[];
+      matchExpression?: string;
+      targetIds?: string[];
     };
     RevisionDetail: {
-      entities: {
+      entities?: {
         [key: string]: unknown[];
       };
       /** Format: int64 */
-      rev: number;
+      rev?: number;
       /** Format: int64 */
-      revtstmp: number;
+      revtstmp?: number;
       username?: string;
     };
     RevisionSummary: {
       /** Format: int64 */
-      rev: number;
+      rev?: number;
       /** Format: int64 */
-      revtstmp: number;
+      revtstmp?: number;
       username?: string;
     };
     RevisionsResponse: {
-      revisions: components['schemas']['RevisionSummary'][];
+      revisions?: components['schemas']['RevisionSummary'][];
       /** Format: int64 */
-      totalCount: number;
+      totalCount?: number;
     };
     Rule: {
       /** Format: int32 */
-      archivalPeriodSeconds: number;
+      archivalPeriodSeconds?: number;
       description: string;
-      enabled: boolean;
+      enabled?: boolean;
       eventSpecifier: string;
-      /** Format: int64 */
-      id?: number;
+      id: components['schemas']['UUID'];
       /** Format: int32 */
-      initialDelaySeconds: number;
+      initialDelaySeconds?: number;
       matchExpression: components['schemas']['MatchExpression'];
       /** Format: int32 */
-      maxAgeSeconds: number;
+      maxAgeSeconds?: number;
       /** Format: int32 */
-      maxSizeBytes: number;
+      maxSizeBytes?: number;
       metadata: components['schemas']['Metadata'];
       name: string;
-      /** Format: int32 */
-      preservedArchives: number;
-    };
-    /** @description An Automated Rule as accepted in request bodies */
-    RuleRequest: {
-      /** Format: int32 */
-      archivalPeriodSeconds?: number;
-      description: string;
-      enabled?: boolean;
-      eventSpecifier: string;
-      /** Format: int64 */
-      id?: number;
-      /** Format: int32 */
-      initialDelaySeconds?: number;
-      matchExpression: components['schemas']['MatchExpression'];
-      /** Format: int32 */
-      maxAgeSeconds?: number;
-      /** Format: int32 */
-      maxSizeBytes?: number;
-      metadata: components['schemas']['MetadataRequest'];
-      name: string;
-      /** Format: int32 */
-      preservedArchives?: number;
-    };
-    /** @description A partial update to an existing Automated Rule */
-    RuleUpdateRequest: {
-      /** Format: int32 */
-      archivalPeriodSeconds?: number;
-      description?: string;
-      enabled?: boolean;
-      eventSpecifier?: string;
-      /** Format: int32 */
-      initialDelaySeconds?: number;
-      matchExpression?: components['schemas']['MatchExpression'];
-      /** Format: int32 */
-      maxAgeSeconds?: number;
-      /** Format: int32 */
-      maxSizeBytes?: number;
-      metadata?: components['schemas']['MetadataRequest'];
-      name?: string;
       /** Format: int32 */
       preservedArchives?: number;
     };
     SerializableEventTypeInfo: {
-      category: string[];
-      description: string;
-      name: string;
-      options: {
+      category?: string[];
+      description?: string;
+      name?: string;
+      options?: {
         [key: string]: components['schemas']['SerializableOptionDescriptor'];
       };
-      typeId: string;
+      typeId?: string;
     };
     SerializableOptionDescriptor: {
-      defaultValue: string;
-      description: string;
-      name: string;
+      defaultValue?: string;
+      description?: string;
+      name?: string;
+    };
+    Services: {
+      dashboard?: components['schemas']['ExternalService'];
+      datasource?: components['schemas']['InternalService'];
+      reports?: components['schemas']['InternalService'];
     };
     SmartTrigger: {
       ID?: string;
@@ -7255,11 +6581,11 @@ export interface components {
     };
     StartProfileRequest: {
       /** Format: int64 */
-      duration: number;
-      events: string[];
+      duration?: number;
+      events?: string[];
       id?: string;
       /** Format: int64 */
-      startTime: number;
+      startTime?: number;
     };
     Suggestion: {
       name?: string;
@@ -7267,48 +6593,36 @@ export interface components {
       value?: string;
     };
     Target: {
-      readonly agent: boolean;
+      readonly agent?: boolean;
       alias: string;
       annotations: components['schemas']['Annotations'];
       /** Format: uri */
       connectUrl: string;
-      /** Format: int64 */
-      id?: number;
-      jvmId?: string;
-      labels: components['schemas']['KeyValue'][];
-    };
-    /** @description A target as accepted in request bodies */
-    TargetRequest: {
-      readonly agent?: boolean;
-      alias: string;
-      annotations: components['schemas']['AnnotationsRequest'];
-      /** Format: uri */
-      connectUrl: string;
-      /** Format: int64 */
-      id?: number;
+      id: components['schemas']['UUID'];
       jvmId?: string;
       labels: {
         [key: string]: string;
       };
     };
     TargetStub: {
-      alias: string;
+      alias?: string;
       /** Format: uri */
-      connectUrl: string;
+      connectUrl?: string;
       credential?: components['schemas']['Credential'] | null;
       password?: string;
       username?: string;
     };
     Target_Flat: {
-      readonly agent: boolean;
+      readonly agent?: boolean;
       alias: string;
       annotations: components['schemas']['Annotations_Flat'];
       /** Format: uri */
       connectUrl: string;
-      /** Format: int64 */
-      id?: number;
+      id: components['schemas']['UUID'];
       jvmId?: string;
-      labels: components['schemas']['KeyValue_Flat'][];
+      labels: {
+        [key: string]: string;
+      };
     };
     Template: {
       description?: string;
@@ -7316,53 +6630,28 @@ export interface components {
       provider?: string;
       type?: components['schemas']['TemplateType'];
     };
-    TemplateDTO: {
-      /**
-       * @description The template description
-       * @example A sample template
-       */
-      description: string;
-      /**
-       * @description The template name
-       * @example My_Template
-       */
-      name: string;
-      /**
-       * @description The template provider
-       * @example MyOrg
-       */
-      provider: string;
-      /** @description The template type */
-      type: components['schemas']['TemplateType'];
-    };
     /** @enum {string} */
     TemplateType: 'TARGET' | 'CUSTOM' | 'PRESET';
     ThreadDump: {
-      downloadUrl: string;
-      jvmId: string;
+      downloadUrl?: string;
+      jvmId?: string;
       /** Format: int64 */
-      lastModified: number;
-      metadata: components['schemas']['Metadata'];
+      lastModified?: number;
+      metadata?: components['schemas']['Metadata'];
       /** Format: int64 */
-      size: number;
-      threadDumpId: string;
+      size?: number;
+      threadDumpId?: string;
     };
     ThreadDumpAnalysis: {
-      aggregateLockInfo: components['schemas']['AggregateLockInfoResult'][];
-      aggregateStackTraces: components['schemas']['AggregateStackTraceResult'][];
-      aggregateThreadStates: components['schemas']['AggregateThreadStateResult'][];
+      aggregateLockInfo?: components['schemas']['AggregateLockInfoResult'][];
+      aggregateStackTraces?: components['schemas']['AggregateStackTraceResult'][];
+      aggregateThreadStates?: components['schemas']['AggregateThreadStateResult'][];
       deadlockInfos?: components['schemas']['DeadlockInfo'][];
       jniInfo?: components['schemas']['JniInfo'];
       jvmInfo?: string;
-      runningMethods: components['schemas']['AggregateMethodResult'][];
-      specificFindings: components['schemas']['ThreadDumpAnalysisResult'][];
-      threads: components['schemas']['ThreadInfo'][];
-    };
-    ThreadDumpAnalysisResult: {
-      explanation: string;
-      resultName: string;
-      /** Format: int32 */
-      score: number;
+      runningMethods?: components['schemas']['AggregateMethodResult'][];
+      specificFindings?: components['schemas']['AnalysisResult'][];
+      threads?: components['schemas']['ThreadInfo'][];
     };
     ThreadInfo: {
       additionalInfo?: string;
@@ -7380,36 +6669,34 @@ export interface components {
       /** Format: int32 */
       priority?: number;
       stackTrace?: components['schemas']['StackFrame'][];
-      state?: components['schemas']['ThreadState'];
+      state?: Record<string, never>;
       /** Format: int64 */
       threadId?: number;
     };
-    /** @enum {string} */
-    ThreadState: 'NEW' | 'RUNNABLE' | 'BLOCKED' | 'WAITING' | 'TIMED_WAITING' | 'TERMINATED';
     /** @enum {string} */
     TriggerState: 'NEW' | 'WAITING_HIGH' | 'WAITING_LOW' | 'RECORDING_ACTIVE' | 'RECORDING_STOPPING' | 'COMPLETE';
     /** Format: uuid */
     UUID: string;
     UnifiedLog: {
       downloadUrl?: string;
-      jvmId: string;
+      jvmId?: string;
       /** Format: int64 */
-      lastModified: number;
+      lastModified?: number;
       logId?: string;
-      metadata: components['schemas']['Metadata'];
+      metadata?: components['schemas']['Metadata'];
       /** Format: int64 */
-      size: number;
+      size?: number;
     };
     UnifiedLogStatus: {
       decorators?: string;
-      enabled: boolean;
+      enabled?: boolean;
       logFilePath?: string;
       what?: string;
     };
     ViewList: {
-      app: string[];
-      env: string[];
-      vm: string[];
+      app?: string[];
+      env?: string[];
+      vm?: string[];
     };
   };
   responses: never;
