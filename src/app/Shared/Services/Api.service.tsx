@@ -48,6 +48,7 @@ import {
   XMLHttpResponse,
   KeyValue,
   TargetReference,
+  TargetForTest,
   TargetCreateRequest,
   MatchExpressionTestRequest,
   MatchedExpression,
@@ -410,7 +411,7 @@ export class ApiService {
   }
 
   syncActiveRecordings(target: Target): Observable<boolean> {
-    return this.sendRequest('v4.3', `targets/${target!.id}/recordings_sync`, {
+    return this.sendRequest('v5', `targets/${target!.jvmId}/recordings-sync`, {
       method: 'POST',
     }).pipe(
       map((resp) => resp.ok),
@@ -1994,17 +1995,11 @@ export class ApiService {
   }
 
   getAsyncProfilerStatus(target: Target, suppressNotifications = false): Observable<AsyncProfilerStatus> {
-    return this.doGet<{
-      currentProfile: {
-        id: string;
-        events: string[];
-        startTime: number;
-        duration: number;
-      };
-      status: string;
-      availableEvents: string[];
-    }>(`targets/${target.jvmId}/async-profiler/status`, 'v5', undefined, suppressNotifications).pipe(
-      map((s) => ({ ...s, status: s['status'] === 'RUNNING' })),
+    return this.doGet<AsyncProfilerStatus>(
+      `targets/${target.jvmId}/async-profiler/status`,
+      'v5',
+      undefined,
+      suppressNotifications,
     );
   }
 
@@ -2016,9 +2011,9 @@ export class ApiService {
     );
   }
 
-  getAsyncProfilerAvailableEvents(target: Target): Observable<string[]> {
-    return this.doGet<string[]>(`targets/${target.jvmId}/async-profiler/status`, 'v5').pipe(
-      map((s) => s['availableEvents']),
+  getAsyncProfilerAvailableEvents(target: Target): Observable<Record<string, string[]>> {
+    return this.doGet<AsyncProfilerStatus>(`targets/${target.jvmId}/async-profiler/status`, 'v5').pipe(
+      map((s) => s.availableEvents ?? {}),
     );
   }
 
@@ -2136,10 +2131,8 @@ export class ApiService {
   downloadUnifiedLog(target: Target, log: UnifiedLog): void {
     const logId = log.logId!;
     this.ctx
-      .url(log.downloadUrl ?? `/api/v5/targets/${target.jvmId}/diagnostics/unified-logs/${log.logId}`)
-      .subscribe((resourceUrl) =>
-        this.downloadFile(resourceUrl, new URLSearchParams({ filename: log.logId }), log.logId),
-      );
+      .url(log.downloadUrl ?? `/api/v5/targets/${target.jvmId}/diagnostics/unified-logs/${logId}`)
+      .subscribe((resourceUrl) => this.downloadFile(resourceUrl, new URLSearchParams({ filename: logId }), logId));
   }
 
   deleteUnifiedLog(target: Target, logId: string): Observable<boolean> {

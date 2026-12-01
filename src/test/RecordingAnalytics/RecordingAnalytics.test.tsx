@@ -277,7 +277,7 @@ describe('<RecordingAnalytics />', () => {
       },
     });
 
-    await waitFor(() => expect(mockDoGet).toHaveBeenCalledWith('fs/recordings', 'beta'));
+    await waitFor(() => expect(mockGetArchivedRecordingDirectories).toHaveBeenCalled());
     expect(within(screen.getAllByTestId('simple-dropdown')[0]).getAllByRole('button')[0]).toHaveTextContent('JVM ID');
   });
 
@@ -407,7 +407,7 @@ describe('<RecordingAnalytics />', () => {
       archivedRecordingCreatedSubject.next({});
     });
 
-    await waitFor(() => expect(mockDoGet).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(mockGetArchivedRecordingDirectories).toHaveBeenCalledTimes(2));
     expect(within(screen.getAllByTestId('simple-dropdown')[1]).getAllByRole('button')[0]).toHaveTextContent(
       'recording2.jfr',
     );

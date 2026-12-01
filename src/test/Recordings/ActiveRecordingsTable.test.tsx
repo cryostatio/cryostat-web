@@ -27,6 +27,7 @@ import {
   ActiveRecording,
   NotificationCategory,
   NotificationMessage,
+  RecordingState,
   Target,
   keyValueToString,
 } from '@app/Shared/Services/api.types';
@@ -61,7 +62,7 @@ const mockRecording: ActiveRecording = {
   reportUrl: 'http://reportUrl',
   metadata: { labels: mockRecordingLabels },
   startTime: 1234567890,
-  state: 'RUNNING',
+  state: RecordingState.RUNNING,
   duration: 1000, // 1000ms
   continuous: false,
   toDisk: false,
@@ -168,7 +169,7 @@ describe('<ActiveRecordingsTable />', () => {
 
   beforeEach(async () => {
     mockRecording.metadata.labels = mockRecordingLabels;
-    mockRecording.state = 'RUNNING';
+    mockRecording.state = RecordingState.RUNNING;
     preloadedState = {
       ...basePreloadedState,
       recordingFilters: {
@@ -545,7 +546,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },

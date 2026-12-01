@@ -87,7 +87,7 @@ export const AsyncProfilerEventTreeSelector: React.FC<AsyncProfilerEventTreeSele
   const [chosenFilter, setChosenFilter] = React.useState('');
   const [loadError, setLoadError] = React.useState(false);
   const [retryCount, setRetryCount] = React.useState(0);
-  const previousTargetId = React.useRef<number | undefined>(undefined);
+  const previousTargetId = React.useRef<string | undefined>(undefined);
   const chosenLeafIdsRef = React.useRef<string[]>(chosenLeafIds);
   chosenLeafIdsRef.current = chosenLeafIds;
 

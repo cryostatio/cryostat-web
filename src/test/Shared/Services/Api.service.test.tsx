@@ -15,7 +15,7 @@
  */
 
 import { ApiService } from '@app/Shared/Services/Api.service';
-import { Metadata, Rule, Target, TargetMetadata } from '@app/Shared/Services/api.types';
+import { FetchFn, Metadata, Rule, Target, TargetMetadata } from '@app/Shared/Services/api.types';
 import { NotificationService } from '@app/Shared/Services/Notifications.service';
 import { TargetService } from '@app/Shared/Services/Target.service';
 import { firstValueFrom, of } from 'rxjs';
@@ -28,7 +28,7 @@ const ctx = {
 };
 
 const fakeTarget: Target = {
-  id: 1,
+  id: '1',
   jvmId: 'abcd1234',
   agent: false,
   connectUrl: 'service:jmx:rmi:///jndi/rmi://localhost:9091/jmxrmi',
@@ -41,14 +41,16 @@ const fakeTarget: Target = {
 };
 
 function responseOf(body: unknown): Response {
-  return { json: () => Promise.resolve(body) } as unknown as Response;
+  return { ok: true, json: () => Promise.resolve(body) } as unknown as Response;
 }
 
 describe('ApiService', () => {
   let svc: ApiService;
+  let fetchFn: jest.MockedFunction<FetchFn>;
 
   beforeEach(() => {
-    svc = new ApiService(ctx, {} as TargetService, {} as NotificationService);
+    fetchFn = jest.fn();
+    svc = new ApiService(ctx, {} as TargetService, {} as NotificationService, fetchFn, false);
   });
 
   afterEach(() => {
@@ -91,7 +93,7 @@ describe('ApiService', () => {
 
   describe('getTargets', () => {
     it('passes entry-array responses through untouched', async () => {
-      jest.spyOn(svc, 'sendRequest').mockReturnValue(of(responseOf([fakeTarget])));
+      fetchFn.mockResolvedValue(responseOf([fakeTarget]));
       const result = await firstValueFrom(svc.getTargets());
       expect(result).toEqual([fakeTarget]);
     });
@@ -105,7 +107,7 @@ describe('ApiService', () => {
         labels: [],
         children: [],
       };
-      jest.spyOn(svc, 'sendRequest').mockReturnValue(of(responseOf(tree)));
+      fetchFn.mockResolvedValue(responseOf(tree));
       const result = await firstValueFrom(svc.getDiscoveryTree());
       expect(result).toEqual(tree);
     });
@@ -114,9 +116,9 @@ describe('ApiService', () => {
   describe('matchTargetsWithExpr / isTargetMatched', () => {
     it('identifies targets by id rather than sending them in full', async () => {
       let sentBody: any;
-      jest.spyOn(svc, 'sendRequest').mockImplementation((_apiVersion, _path, config) => {
-        sentBody = JSON.parse(config!.body as string);
-        return of(responseOf({ expression: 'true', targets: [] }));
+      fetchFn.mockImplementation((_url, init) => {
+        sentBody = JSON.parse(init!.body as string);
+        return Promise.resolve(responseOf({ expression: 'true', targets: [] }));
       });
 
       await firstValueFrom(svc.matchTargetsWithExpr('true', [fakeTarget]));
@@ -126,7 +128,7 @@ describe('ApiService', () => {
     });
 
     it('matches when the server returns the target', async () => {
-      jest.spyOn(svc, 'sendRequest').mockReturnValue(of(responseOf({ expression: 'true', targets: [fakeTarget] })));
+      fetchFn.mockResolvedValue(responseOf({ expression: 'true', targets: [fakeTarget] }));
 
       const result = await firstValueFrom(
         svc.isTargetMatched('target.annotations.cryostat.REALM == "Custom Targets"', fakeTarget),
@@ -136,7 +138,7 @@ describe('ApiService', () => {
     });
 
     it('does not match when the server omits the target', async () => {
-      jest.spyOn(svc, 'sendRequest').mockReturnValue(of(responseOf({ expression: 'false', targets: [] })));
+      fetchFn.mockResolvedValue(responseOf({ expression: 'false', targets: [] }));
 
       const result = await firstValueFrom(
         svc.isTargetMatched('target.annotations.cryostat.REALM == "Kubernetes"', fakeTarget),

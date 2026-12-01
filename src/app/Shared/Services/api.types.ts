@@ -120,6 +120,11 @@ export type MatchExpressionTestRequest = components['schemas']['RequestData'];
 
 export type MatchedExpression = components['schemas']['MatchedExpression'];
 
+export type TargetForTest = Pick<Target, 'alias' | 'connectUrl'> & {
+  labels: object;
+  annotations: { cryostat: object; platform: object };
+};
+
 // ======================================
 // Health Resources
 // ======================================
@@ -242,7 +247,11 @@ export interface HeapDumpsResponse {
 // ======================================
 // Recording resources
 // ======================================
-export type RecordingDirectory = components['schemas']['ArchivedRecordingDirectory'];
+export interface RecordingDirectory {
+  connectUrl: string;
+  jvmId: string;
+  recordings: ArchivedRecording[];
+}
 
 export enum RecordingState {
   STOPPED = 'STOPPED',
@@ -253,30 +262,43 @@ export enum RecordingState {
 
 export const RECORDING_STATES = Object.values(RecordingState);
 
-// The recording-creation request body, as declared inline on the POST
-// /api/v4/targets/{targetId}/recordings path (not under components['schemas'], so it's referenced
-// via `paths` instead).
-type RecordingCreateForm =
-  paths['/api/v4/targets/{targetId}/recordings']['post']['requestBody']['content']['application/x-www-form-urlencoded'];
-
-export type AdvancedRecordingOptions = Pick<RecordingCreateForm, 'toDisk' | 'maxSize' | 'maxAge'>;
+export interface AdvancedRecordingOptions {
+  toDisk?: boolean;
+  maxSize?: number;
+  maxAge?: number;
+}
 
 export interface RecordingAttributes {
   name: string;
-  events: NonNullable<RecordingCreateForm['events']>;
-  duration?: RecordingCreateForm['duration'];
-  archiveOnStop?: RecordingCreateForm['archiveOnStop'];
+  events: string;
+  duration?: number;
+  archiveOnStop?: boolean;
   replace?: RecordingReplace;
   advancedOptions?: AdvancedRecordingOptions;
   metadata?: Metadata;
   asprofEvents?: string[];
 }
 
-export type Recording = Pick<ActiveRecording, 'name' | 'downloadUrl' | 'reportUrl' | 'metadata'>;
+export interface Recording {
+  name: string;
+  downloadUrl: string;
+  reportUrl: string;
+  metadata: Metadata;
+}
 
-export type ThreadDumpDirectory = components['schemas']['ArchivedThreadDumpDirectory'];
+export interface ThreadDumpDirectory {
+  jvmId: string;
+  threadDumps: ThreadDump[];
+}
 
-export type ThreadDump = components['schemas']['ThreadDump'];
+export interface ThreadDump {
+  downloadUrl: string;
+  threadDumpId: string;
+  jvmId?: string;
+  lastModified?: number;
+  size: number;
+  metadata?: Metadata;
+}
 
 export type StackFrame = components['schemas']['StackFrame'];
 
@@ -290,6 +312,7 @@ export type DeadlockInfo = components['schemas']['DeadlockInfo'];
 
 export type ThreadInfo = components['schemas']['ThreadInfo'];
 
+// The per-finding shape referenced by ThreadDumpAnalysis.specificFindings.
 export type AnalysisFinding = components['schemas']['ThreadDumpAnalysisResult'];
 
 export type ThreadDumpAnalysisResult = components['schemas']['ThreadDumpAnalysis'];
@@ -521,18 +544,11 @@ export enum AutomatedAnalysisScore {
 // ======================================
 // Discovery/Target resources
 // ======================================
-export interface Target {
-  id?: string; // present in responses but we must not include it in requests to create targets
-  jvmId?: string; // present in responses, but we do not need to provide it in requests
-  agent: boolean;
-  connectUrl: string;
-  alias: string;
-  labels: KeyValue[];
-  annotations: {
-    cryostat: KeyValue[];
-    platform: KeyValue[];
-  };
-}
+// id is required in the schema (it's always present in responses), but overridden optional here
+// because we must not include it in requests to create targets.
+export type Target = Omit<components['schemas']['Target'], 'id'> & {
+  id?: string;
+};
 
 export type NullableTarget = Target | undefined;
 
@@ -576,7 +592,7 @@ export interface LineageNode {
 
 interface _AbstractNode extends LineageNode {
   readonly id: string;
-  readonly labels: KeyValue[];
+  readonly labels: DiscoveryNodeFields['labels'];
 }
 
 export interface EnvironmentNode extends _AbstractNode {
@@ -774,10 +790,10 @@ export interface AuditRevisionDetail extends AuditRevision {
 /**
  * Query parameters for audit log search
  */
-// The audit revisions query parameters, as declared inline on the GET /api/beta/audit/revisions
+// The audit revisions query parameters, as declared inline on the GET /api/v5/audit/revisions
 // path (not under components['schemas'], so it's referenced via `paths` instead). The schema marks
 // startTime/endTime optional since they're plain query params, but this app always supplies them.
-type AuditRevisionsQuery = NonNullable<paths['/api/beta/audit/revisions']['get']['parameters']['query']>;
+type AuditRevisionsQuery = NonNullable<paths['/api/v5/audit/revisions']['get']['parameters']['query']>;
 
 export type AuditQueryParams = Required<Pick<AuditRevisionsQuery, 'startTime' | 'endTime'>> &
   Pick<AuditRevisionsQuery, 'page' | 'pageSize'>;
