@@ -343,7 +343,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
           const updated = [...old];
           for (const r of updated) {
             if (r.id === event.message.recording.id) {
-              r.state = 'STOPPED';
+              r.state = RecordingState.STOPPED;
             }
           }
           return updated;
