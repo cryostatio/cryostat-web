@@ -66,6 +66,7 @@ import _ from 'lodash';
 import * as React from 'react';
 import { catchError, combineLatest, of, switchMap, tap } from 'rxjs';
 import { componentFactory, createTargetNode, layoutFactory, transformData } from './utils';
+import '@app/Topology/styles/base.css';
 
 export interface MatchExpressionVisualizerProps {
   alertOptions?: AlertOptions;
@@ -283,21 +284,23 @@ const GraphView: React.FC<{ alertOptions?: AlertOptions }> = ({ alertOptions, ..
 
   return (
     <MatchedTargetsServiceContext.Provider value={matchedTargetsSvcSource}>
-      <TopologyView
-        {...props}
-        id="match-expression__visualization-container"
-        className={css('topology__main-container')}
-        controlBar={<TopologyControlBar visualization={visualization} noCollapse />}
-        sideBar={sidebar}
-        sideBarOpen={selectedIds.length > 0}
-        sideBarResizable={true}
-        minSideBarSize={'200px'}
-        defaultSideBarSize={'425px'}
-      >
-        <VisualizationProvider controller={visualization}>
-          <VisualizationSurface state={{ selectedIds }} />
-        </VisualizationProvider>
-      </TopologyView>
+      <div className={'cryostat-app'}>
+        <TopologyView
+          {...props}
+          id="match-expression__visualization-container"
+          className={css('cryostat-app', 'topology__main-container')}
+          controlBar={<TopologyControlBar visualization={visualization} noCollapse />}
+          sideBar={sidebar}
+          sideBarOpen={selectedIds.length > 0}
+          sideBarResizable={true}
+          minSideBarSize={'200px'}
+          defaultSideBarSize={'425px'}
+        >
+          <VisualizationProvider controller={visualization}>
+            <VisualizationSurface state={{ selectedIds }} />
+          </VisualizationProvider>
+        </TopologyView>
+      </div>
     </MatchedTargetsServiceContext.Provider>
   );
 };
