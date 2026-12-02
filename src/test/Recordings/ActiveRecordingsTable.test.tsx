@@ -27,6 +27,7 @@ import {
   ActiveRecording,
   NotificationCategory,
   NotificationMessage,
+  RecordingState,
   Target,
   keyValueToString,
 } from '@app/Shared/Services/api.types';
@@ -55,13 +56,13 @@ const mockRecordingLabels = [
   },
 ];
 const mockRecording: ActiveRecording = {
-  id: 1,
+  id: '1',
   name: 'someRecording',
   downloadUrl: 'http://downloadUrl',
   reportUrl: 'http://reportUrl',
   metadata: { labels: mockRecordingLabels },
   startTime: 1234567890,
-  state: 'RUNNING',
+  state: RecordingState.RUNNING,
   duration: 1000, // 1000ms
   continuous: false,
   toDisk: false,
@@ -70,7 +71,7 @@ const mockRecording: ActiveRecording = {
   archiveOnStop: true,
   remoteId: 998877,
 };
-const mockAnotherRecording = { ...mockRecording, name: 'anotherRecording', id: 2, remoteId: 998878 };
+const mockAnotherRecording = { ...mockRecording, name: 'anotherRecording', id: '2', remoteId: 998878 };
 const mockCreateNotification = {
   message: { target: mockConnectUrl, recording: mockAnotherRecording, jvmId: mockJvmId },
 } as NotificationMessage;
@@ -78,7 +79,7 @@ const mockLabelsNotification = {
   message: {
     target: mockConnectUrl,
     recording: {
-      id: 1,
+      id: '1',
       name: 'someRecording',
       metadata: { labels: [{ key: 'someLabel', value: 'someUpdatedValue' }] },
     },
@@ -113,7 +114,6 @@ jest.spyOn(defaultServices.api, 'deleteRecording').mockReturnValue(of(true));
 jest.spyOn(defaultServices.api, 'getTargetActiveRecordings').mockReturnValue(of([mockRecording]));
 jest.spyOn(defaultServices.api, 'downloadRecording').mockReturnValue(void 0);
 jest.spyOn(defaultServices.api, 'grafanaDashboardUrl').mockReturnValue(of('/grafanaUrl'));
-jest.spyOn(defaultServices.api, 'grafanaDatasourceUrl').mockReturnValue(of('/datasource'));
 jest.spyOn(defaultServices.api, 'stopRecording').mockReturnValue(of(true));
 jest.spyOn(defaultServices.api, 'uploadActiveRecordingToGrafana').mockReturnValue(of());
 jest.spyOn(defaultServices.target, 'target').mockReturnValue(of(mockTarget));
@@ -169,7 +169,7 @@ describe('<ActiveRecordingsTable />', () => {
 
   beforeEach(async () => {
     mockRecording.metadata.labels = mockRecordingLabels;
-    mockRecording.state = 'RUNNING';
+    mockRecording.state = RecordingState.RUNNING;
     preloadedState = {
       ...basePreloadedState,
       recordingFilters: {
@@ -203,7 +203,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -269,7 +269,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },
@@ -286,7 +286,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },
@@ -303,7 +303,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },
@@ -320,7 +320,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },
@@ -336,7 +336,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -357,7 +357,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -375,7 +375,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -399,7 +399,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -423,7 +423,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -445,7 +445,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -477,7 +477,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -502,7 +502,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },
@@ -524,7 +524,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },
@@ -546,7 +546,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} toolbarBreakReference={document.body} />,
+            element: <ActiveRecordingsTable toolbarBreakReference={document.body} />,
           },
         ],
       },
@@ -576,7 +576,7 @@ describe('<ActiveRecordingsTable />', () => {
         routes: [
           {
             path: '/recordings',
-            element: <ActiveRecordingsTable archiveEnabled={true} />,
+            element: <ActiveRecordingsTable />,
           },
         ],
       },

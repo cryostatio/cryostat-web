@@ -35,6 +35,7 @@ import {
   KeyValue,
   NotificationCategory,
   NullableTarget,
+  RecordingState,
   Target,
   keyValueToString,
 } from '@app/Shared/Services/api.types';
@@ -42,7 +43,15 @@ import { ServiceContext } from '@app/Shared/Services/Services';
 import { useDayjs } from '@app/utils/hooks/useDayjs';
 import { useSort } from '@app/utils/hooks/useSort';
 import { useSubscriptions } from '@app/utils/hooks/useSubscriptions';
-import { formatBytes, formatDuration, LABEL_TEXT_MAXWIDTH, sortResources, TableColumn, toPath } from '@app/utils/utils';
+import {
+  formatBytes,
+  formatDuration,
+  hashCode,
+  LABEL_TEXT_MAXWIDTH,
+  sortResources,
+  TableColumn,
+  toPath,
+} from '@app/utils/utils';
 import { useCryostatTranslation } from '@i18n/i18nextUtil';
 import {
   Button,
@@ -133,7 +142,6 @@ const tableColumns: TableColumn[] = [
 ];
 
 export interface ActiveRecordingsTableProps {
-  archiveEnabled: boolean;
   initialPanelContent?: string;
   toolbarBreakReference?: HTMLElement | (() => HTMLElement);
 }
@@ -187,7 +195,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
   const handleHeaderCheck = React.useCallback(
     (_, checked: boolean | ((prevState: boolean) => boolean)) => {
       setHeaderChecked(checked);
-      setCheckedIndices(checked ? filteredRecordings.map((r) => r.id) : []);
+      setCheckedIndices(checked ? filteredRecordings.map((r) => hashCode(r.id)) : []);
     },
     [setHeaderChecked, setCheckedIndices, filteredRecordings],
   );
@@ -317,7 +325,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
           return;
         }
         setRecordings((old) => old.filter((r) => r.id !== event.message.recording.id));
-        setCheckedIndices((old) => old.filter((idx) => idx !== event.message.recording.id));
+        setCheckedIndices((old) => old.filter((idx) => idx !== hashCode(event.message.recording.id)));
       }),
     );
   }, [addSubscription, context, context.notificationChannel, setRecordings, setCheckedIndices]);
@@ -335,7 +343,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
           const updated = [...old];
           for (const r of updated) {
             if (r.id === event.message.recording.id) {
-              r.state = 'STOPPED';
+              r.state = RecordingState.STOPPED;
             }
           }
           return updated;
@@ -390,7 +398,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
 
   React.useEffect(() => {
     setCheckedIndices((ci) => {
-      const filteredRecordingIdx = new Set(filteredRecordings.map((r) => r.id));
+      const filteredRecordingIdx = new Set(filteredRecordings.map((r) => hashCode(r.id)));
       return ci.filter((idx) => filteredRecordingIdx.has(idx));
     });
   }, [filteredRecordings, setCheckedIndices]);
@@ -425,8 +433,8 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
     setActionLoadings((old) => ({ ...old, ARCHIVE: true }));
     const tasks: Observable<string>[] = [];
     filteredRecordings.forEach((r: ActiveRecording) => {
-      if (checkedIndices.includes(r.id)) {
-        handleRowCheck(false, r.id);
+      if (checkedIndices.includes(hashCode(r.id))) {
+        handleRowCheck(false, hashCode(r.id));
         tasks.push(context.api.archiveRecording(r.remoteId).pipe(first()));
       }
     });
@@ -465,9 +473,9 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
     setActionLoadings((old) => ({ ...old, STOP: true }));
     const tasks: Observable<boolean>[] = [];
     filteredRecordings.forEach((r: ActiveRecording) => {
-      if (checkedIndices.includes(r.id)) {
-        handleRowCheck(false, r.id);
-        if (r.state !== 'STOPPED' && r.state !== 'CLOSED') {
+      if (checkedIndices.includes(hashCode(r.id))) {
+        handleRowCheck(false, hashCode(r.id));
+        if (r.state === RecordingState.RUNNING || r.state === RecordingState.STARTING) {
           tasks.push(context.api.stopRecording(r.remoteId).pipe(first()));
         }
       }
@@ -492,7 +500,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
     setActionLoadings((old) => ({ ...old, DELETE: true }));
     const tasks: Observable<boolean>[] = [];
     filteredRecordings.forEach((r: ActiveRecording) => {
-      if (checkedIndices.includes(r.id)) {
+      if (checkedIndices.includes(hashCode(r.id))) {
         context.reports.delete(r);
         tasks.push(context.api.deleteRecording(r.remoteId).pipe(first()));
       }
@@ -545,7 +553,6 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
         filteredRecordings={filteredRecordings}
         updateFilters={updateFilters}
         handleClearFilters={handleClearFilters}
-        archiveEnabled={props.archiveEnabled}
         handleCreateRecording={handleCreateRecording}
         handleArchiveRecordings={handleArchiveRecordings}
         handleSync={handleSync}
@@ -565,7 +572,6 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
       filteredRecordings,
       updateFilters,
       handleClearFilters,
-      props.archiveEnabled,
       handleCreateRecording,
       handleArchiveRecordings,
       handleEditLabels,
@@ -654,7 +660,7 @@ export const ActiveRecordingsTable: React.FC<ActiveRecordingsTableProps> = (prop
                 key={r.id}
                 recording={r}
                 labelFilters={targetRecordingFilters.Label}
-                index={r.id}
+                index={hashCode(r.id)}
                 currentSelectedTargetURL={target?.connectUrl || ''}
                 checkedIndices={checkedIndices}
                 handleRowCheck={handleRowCheck}
@@ -678,7 +684,6 @@ export interface ActiveRecordingsToolbarProps {
   filteredRecordings: ActiveRecording[];
   updateFilters: (target: string, updateFilterOptions: UpdateFilterOptions) => void;
   handleClearFilters: () => void;
-  archiveEnabled: boolean;
   handleCreateRecording: () => void;
   handleArchiveRecordings: () => void;
   handleSync: () => void;
@@ -714,8 +719,8 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
     if (!props.checkedIndices.length || props.actionLoadings['STOP']) {
       return true;
     }
-    const filtered = props.filteredRecordings.filter((r) => props.checkedIndices.includes(r.id));
-    const anyRunning = filtered.some((r) => r.state !== 'STOPPED' && r.state !== 'CLOSED');
+    const filtered = props.filteredRecordings.filter((r) => props.checkedIndices.includes(hashCode(r.id)));
+    const anyRunning = filtered.some((r) => r.state === RecordingState.RUNNING || r.state == RecordingState.STARTING);
     return !anyRunning;
   }, [props.actionLoadings, props.checkedIndices, props.filteredRecordings]);
 
@@ -741,7 +746,7 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
   );
 
   const buttons = React.useMemo(() => {
-    let arr = [
+    return [
       {
         default: (
           <Tooltip content={t('ActiveRecordingsTable.CREATE_TOOLTIP')}>
@@ -775,9 +780,7 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
       {
         isSeparator: true,
       },
-    ];
-    if (props.archiveEnabled) {
-      arr.push({
+      {
         default: (
           <Tooltip content={t('ActiveRecordingsTable.ARCHIVE_TOOLTIP')}>
             <Button
@@ -797,10 +800,7 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
           </OverflowMenuDropdownItem>
         ),
         key: 'Archive',
-      });
-    }
-    arr = [
-      ...arr,
+      },
       {
         default: (
           <Tooltip content={t('ActiveRecordingsTable.LABEL_TOOLTIP')}>
@@ -884,7 +884,6 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
         key: 'Analyze',
       },
     ];
-    return arr;
   }, [
     t,
     handleDeleteButton,
@@ -897,7 +896,6 @@ const ActiveRecordingsToolbar: React.FC<ActiveRecordingsToolbarProps> = (props) 
     props.handleSync,
     props.handleAnalyze,
     props.actionLoadings,
-    props.archiveEnabled,
     props.checkedIndices,
   ]);
 

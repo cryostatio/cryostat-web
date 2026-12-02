@@ -17,7 +17,7 @@ import '@testing-library/jest-dom';
 
 import { TargetAnalysis } from '@app/Recordings/TargetAnalysis';
 import { Palette } from '@app/Settings/types';
-import { ActiveRecording, AggregateReport } from '@app/Shared/Services/api.types';
+import { ActiveRecording, AggregateReport, RecordingState } from '@app/Shared/Services/api.types';
 import { defaultServices } from '@app/Shared/Services/Services';
 import { defaultDatetimeFormat } from '@i18n/datetime';
 import { cleanup, screen } from '@testing-library/react';
@@ -41,13 +41,13 @@ const mockRecordingLabels = [
   },
 ];
 const mockRecording: ActiveRecording = {
-  id: 1,
+  id: '1',
   name: 'someRecording',
   downloadUrl: 'http://downloadUrl',
   reportUrl: 'http://reportUrl',
   metadata: { labels: mockRecordingLabels },
   startTime: 1234567890,
-  state: 'RUNNING',
+  state: RecordingState.RUNNING,
   duration: 1000, // 1000ms
   continuous: false,
   toDisk: false,
@@ -132,7 +132,7 @@ jest.spyOn(defaultServices.settings, 'largeUi').mockReturnValue(of(false));
 jest.spyOn(defaultServices.target, 'target').mockReturnValue(of(mockTarget));
 jest.spyOn(defaultServices.api, 'getTargetActiveRecordings').mockReturnValue(of([mockRecording]));
 jest.spyOn(defaultServices.api, 'getCurrentReportForTarget').mockReturnValue(of(mockReport));
-jest.spyOn(defaultServices.api, 'sendRequest').mockReturnValue(of());
+jest.spyOn(defaultServices.api, 'generateTargetReport').mockReturnValue(of());
 jest.spyOn(defaultServices.notificationChannel, 'messages').mockImplementation((category: string) => {
   switch (category) {
     case 'ReportSuccess':
