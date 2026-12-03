@@ -1,6 +1,6 @@
 {
   "name": "cryostat-web",
-  "version": "4.3.0-dev",
+  "version": "4.3.0",
   "backendSchemaRef": "ae5a8ae7fce5a392952221887d59b926349779ac",
   "description": "Web-Client for Cryostat",
   "repository": "https://github.com/cryostatio/cryostat-web.git",
