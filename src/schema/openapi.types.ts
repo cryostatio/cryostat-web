@@ -2131,6 +2131,7 @@ export interface paths {
       parameters: {
         query: {
           autoanalyze?: boolean;
+          deleteCandidates?: boolean;
           fromTimestamp: number;
           tag?: string;
           toTimestamp: number;
