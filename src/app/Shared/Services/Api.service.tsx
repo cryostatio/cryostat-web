@@ -31,7 +31,6 @@ import {
   ProbeTemplate,
   EventProbe,
   Recording,
-  RecordingState,
   EventTemplate,
   ArchivedRecording,
   UPLOADS_SUBDIRECTORY,
