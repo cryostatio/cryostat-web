@@ -541,7 +541,7 @@ export const ThreadDumpAnalysis: React.FC<ThreadDumpAnalysisProps> = ({ ...props
 
   const findingsRows = React.useMemo(
     () =>
-      analysisResult?.specificFindings.map((f: AnalysisFinding, index: number) => (
+      analysisResult?.specificFindings?.map((f: AnalysisFinding, index: number) => (
         <Tr key={`findings-${index}`}>
           <Td key={`finding-name-${index}`} dataLabel={findingsColumns[0].title}>
             {f.resultName}

@@ -102,9 +102,9 @@ export const AllTargetsUnifiedLogsTable: React.FC<AllTargetsUnifiedLogsTableProp
       setErrorMessage('');
       setUnifiedLogsForTargets(
         dirs.map((dir) => ({
-          jvmId: dir.jvmId,
-          archiveCount: dir.unifiedLogs.length,
-          logs: dir.unifiedLogs,
+          jvmId: dir.jvmId ?? '',
+          archiveCount: (dir.unifiedLogs ?? []).length,
+          logs: dir.unifiedLogs ?? [],
         })),
       );
     },

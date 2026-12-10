@@ -19,7 +19,6 @@ import { AlertVariant } from '@patternfly/react-core';
 import _ from 'lodash';
 import { Observable } from 'rxjs';
 import {
-  ActiveRecordingsFilterInput as GqlActiveRecordingsFilterInput,
   AnalysisResult as GqlAnalysisResult,
   Evaluation as GqlEvaluation,
   Report as GqlReport,
@@ -27,7 +26,7 @@ import {
 } from 'src/schema/graphql.types';
 import { components, paths } from 'src/schema/openapi.types';
 
-export type ApiVersion = 'unversioned' | 'v4' | 'v4.1' | 'v4.3' | 'beta';
+export type ApiVersion = 'unversioned' | 'v5';
 
 // ======================================
 // Common Resources
@@ -121,14 +120,34 @@ export type MatchExpressionTestRequest = components['schemas']['RequestData'];
 
 export type MatchedExpression = components['schemas']['MatchedExpression'];
 
+export type TargetForTest = Pick<Target, 'alias' | 'connectUrl'> & {
+  labels: object;
+  annotations: { cryostat: object; platform: object };
+};
+
 // ======================================
 // Health Resources
 // ======================================
-export type GrafanaDashboardUrlGetResponse = components['schemas']['DashboardUrl'];
+export interface Services {
+  dashboard: ExternalService;
+  datasource: InternalService;
+  reports: InternalService;
+}
 
-export type GrafanaDatasourceUrlGetResponse = components['schemas']['DatasourceUrl'];
+export interface InternalService {
+  configured: boolean;
+  available: boolean;
+}
 
-export type HealthGetResponse = components['schemas']['ApplicationHealth'];
+export interface ExternalService extends InternalService {
+  url: string;
+}
+
+export interface HealthGetResponse {
+  cryostatVersion: string;
+  build: BuildInfo;
+  services: Services;
+}
 
 // ======================================
 // Auth Resources
@@ -228,45 +247,58 @@ export interface HeapDumpsResponse {
 // ======================================
 // Recording resources
 // ======================================
-export type RecordingDirectory = components['schemas']['ArchivedRecordingDirectory'];
+export interface RecordingDirectory {
+  connectUrl: string;
+  jvmId: string;
+  recordings: ArchivedRecording[];
+}
 
-export type RecordingState = components['schemas']['RecordingState'];
+export enum RecordingState {
+  STOPPED = 'STOPPED',
+  STARTING = 'STARTING',
+  RUNNING = 'RUNNING',
+  STOPPING = 'STOPPING',
+}
 
-// A Record (rather than a bare array) so that adding, removing, or renaming a state in the schema
-// causes a compile error here via excess/missing-property checking, instead of silently drifting.
-const RECORDING_STATE_MEMBERS: Record<RecordingState, true> = {
-  NEW: true,
-  DELAYED: true,
-  RUNNING: true,
-  STOPPED: true,
-  CLOSED: true,
-};
-export const RECORDING_STATES = Object.keys(RECORDING_STATE_MEMBERS) as RecordingState[];
+export const RECORDING_STATES = Object.values(RecordingState);
 
-// The recording-creation request body, as declared inline on the POST
-// /api/v4/targets/{targetId}/recordings path (not under components['schemas'], so it's referenced
-// via `paths` instead).
-type RecordingCreateForm =
-  paths['/api/v4/targets/{targetId}/recordings']['post']['requestBody']['content']['application/x-www-form-urlencoded'];
-
-export type AdvancedRecordingOptions = Pick<RecordingCreateForm, 'toDisk' | 'maxSize' | 'maxAge'>;
+export interface AdvancedRecordingOptions {
+  toDisk?: boolean;
+  maxSize?: number;
+  maxAge?: number;
+}
 
 export interface RecordingAttributes {
   name: string;
-  events: NonNullable<RecordingCreateForm['events']>;
-  duration?: RecordingCreateForm['duration'];
-  archiveOnStop?: RecordingCreateForm['archiveOnStop'];
+  events: string;
+  duration?: number;
+  archiveOnStop?: boolean;
   replace?: RecordingReplace;
   advancedOptions?: AdvancedRecordingOptions;
   metadata?: Metadata;
   asprofEvents?: string[];
 }
 
-export type Recording = Pick<ActiveRecording, 'name' | 'downloadUrl' | 'reportUrl' | 'metadata'>;
+export interface Recording {
+  name: string;
+  downloadUrl: string;
+  reportUrl: string;
+  metadata: Metadata;
+}
 
-export type ThreadDumpDirectory = components['schemas']['ArchivedThreadDumpDirectory'];
+export interface ThreadDumpDirectory {
+  jvmId: string;
+  threadDumps: ThreadDump[];
+}
 
-export type ThreadDump = components['schemas']['ThreadDump'];
+export interface ThreadDump {
+  downloadUrl: string;
+  threadDumpId: string;
+  jvmId?: string;
+  lastModified?: number;
+  size: number;
+  metadata?: Metadata;
+}
 
 export type StackFrame = components['schemas']['StackFrame'];
 
@@ -280,19 +312,55 @@ export type DeadlockInfo = components['schemas']['DeadlockInfo'];
 
 export type ThreadInfo = components['schemas']['ThreadInfo'];
 
+// The per-finding shape referenced by ThreadDumpAnalysis.specificFindings.
 export type AnalysisFinding = components['schemas']['ThreadDumpAnalysisResult'];
 
 export type ThreadDumpAnalysisResult = components['schemas']['ThreadDumpAnalysis'];
 
-export type ArchivedRecording = components['schemas']['ArchivedRecording'];
+export interface ArchivedRecording extends Recording {
+  jvmId?: string;
+  archivedTime: number;
+  size: number;
+}
 
-export type ActiveRecording = components['schemas']['LinkedRecordingDescriptor'];
+export interface ActiveRecording extends Recording {
+  id: string;
+  state: RecordingState;
+  duration: number; // In miliseconds
+  startTime: number;
+  archiveOnStop: boolean;
+  continuous: boolean;
+  toDisk: boolean;
+  maxSize: number;
+  maxAge: number;
+  remoteId: number;
+}
 
-export type HeapDumpDirectory = components['schemas']['ArchivedHeapDumpDirectory'];
+export interface HeapDumpDirectory {
+  jvmId: string;
+  heapDumps: HeapDump[];
+}
 
-export type HeapDump = components['schemas']['HeapDump'];
+export interface HeapDump {
+  downloadUrl: string;
+  heapDumpId: string;
+  jvmId?: string;
+  lastModified?: number;
+  size: number;
+  metadata?: Metadata;
+}
 
-export type ActiveRecordingsFilterInput = GqlActiveRecordingsFilterInput;
+export interface ActiveRecordingsFilterInput {
+  name?: string;
+  state?: string;
+  continuous?: boolean;
+  toDisk?: boolean;
+  durationMsGreaterThanEqual?: number;
+  durationMsLessThanEqual?: number;
+  startTimeMsBeforeEqual?: number;
+  startTimeMsAfterEqual?: number;
+  labels?: string[] | string;
+}
 
 export type PermissionResponse = components['schemas']['PermissionResponse'];
 
@@ -353,7 +421,11 @@ export interface HeapDumpCountResponse {
 // ======================================
 // Credential resources
 // ======================================
-export type MatchedCredential = components['schemas']['CredentialMatchResult'];
+export interface MatchedCredential {
+  id: string;
+  matchExpression: string;
+  targets: Target[];
+}
 
 // ======================================
 // Agent-related resources
@@ -379,7 +451,20 @@ export interface EventProbe {
 // ======================================
 // Rule resources
 // ======================================
-export type Rule = components['schemas']['Rule'];
+export interface Rule {
+  id?: string;
+  name: string;
+  description: string;
+  matchExpression: string;
+  enabled: boolean;
+  eventSpecifier: string;
+  archivalPeriodSeconds: number;
+  initialDelaySeconds: number;
+  preservedArchives: number;
+  maxAgeSeconds: number;
+  maxSizeBytes: number;
+  metadata: Metadata;
+}
 
 // ======================================
 // Smart Triggers Resources
@@ -426,6 +511,12 @@ export interface CachedHeapDumpReportValue {
   timestamp: number;
 }
 
+export interface ReportRule {
+  id: string;
+  name: string;
+  topic: string;
+}
+
 // [topic, { ruleName, score, description, ... }}]
 export type CategorizedRuleEvaluations = [string, AnalysisResult[]];
 
@@ -453,7 +544,11 @@ export enum AutomatedAnalysisScore {
 // ======================================
 // Discovery/Target resources
 // ======================================
-export type Target = components['schemas']['Target'];
+// id is required in the schema (it's always present in responses), but overridden optional here
+// because we must not include it in requests to create targets.
+export type Target = Omit<components['schemas']['Target'], 'id'> & {
+  id?: string;
+};
 
 export type NullableTarget = Target | undefined;
 
@@ -496,7 +591,7 @@ export interface LineageNode {
 }
 
 interface _AbstractNode extends LineageNode {
-  readonly id: number;
+  readonly id: string;
   readonly labels: DiscoveryNodeFields['labels'];
 }
 
@@ -669,7 +764,7 @@ export enum RevisionType {
  */
 export interface AuditEntity {
   /** Entity ID */
-  id: number;
+  id: string;
   /** Revision number when this change occurred */
   rev: number;
   /** Type of operation (ADD/MODIFY/DELETE) */
@@ -695,10 +790,10 @@ export interface AuditRevisionDetail extends AuditRevision {
 /**
  * Query parameters for audit log search
  */
-// The audit revisions query parameters, as declared inline on the GET /api/beta/audit/revisions
+// The audit revisions query parameters, as declared inline on the GET /api/v5/audit/revisions
 // path (not under components['schemas'], so it's referenced via `paths` instead). The schema marks
 // startTime/endTime optional since they're plain query params, but this app always supplies them.
-type AuditRevisionsQuery = NonNullable<paths['/api/beta/audit/revisions']['get']['parameters']['query']>;
+type AuditRevisionsQuery = NonNullable<paths['/api/v5/audit/revisions']['get']['parameters']['query']>;
 
 export type AuditQueryParams = Required<Pick<AuditRevisionsQuery, 'startTime' | 'endTime'>> &
   Pick<AuditRevisionsQuery, 'page' | 'pageSize'>;

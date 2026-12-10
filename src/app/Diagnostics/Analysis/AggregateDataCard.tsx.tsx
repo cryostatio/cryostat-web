@@ -27,7 +27,7 @@ export interface AggregateLegendData {
 }
 
 export interface AggregateDataCardProps {
-  data: { data: any; count: number }[] | undefined;
+  data: { data?: any; count?: number }[] | undefined;
   title: string;
   description: string;
   width?: number;
@@ -37,8 +37,9 @@ export interface AggregateDataCardProps {
 
 export const AggregateDataCard: React.FC<AggregateDataCardProps> = (props) => {
   const legendData: ChartData[] | undefined = props.data
-    ?.sort((a, b) => {
-      return b.count - a.count;
+    ?.slice()
+    .sort((a, b) => {
+      return (b.count ?? 0) - (a.count ?? 0);
     })
     .map((t) => {
       return { name: `${t.data}: ${t.count}` };
