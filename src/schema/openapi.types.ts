@@ -19,239 +19,6 @@
  */
 
 export interface paths {
-  '/api/beta/auth/check': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Check if the caller is authorized for the given permission. */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/x-www-form-urlencoded': {
-            permission?: string;
-          };
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['PermissionResponse'];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/auth/mapping': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Return the permission mappings for the current user */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['MappingResponse'][];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/auth/permissions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Return an exhaustive list of permissions known to Cryostat */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Permission'][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{jvmId}/recordings/{filename}/view': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** View */
-    get: {
-      parameters: {
-        query?: {
-          cellHeight?: number;
-          truncate?: string;
-          verbose?: boolean;
-          view?: string;
-          width?: number;
-        };
-        header?: never;
-        path: {
-          filename: string;
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': string;
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/beta/targets/{jvmId}/recordings/{filename}/views': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Views */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          filename: string;
-          jvmId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['ViewList'];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   '/api/v5/active-download/{id}': {
     parameters: {
       query?: never;
@@ -618,6 +385,127 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v5/auth/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Check if the caller is authorized for the given permission. */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/x-www-form-urlencoded': {
+            permission?: string;
+          };
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['PermissionResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/auth/mapping': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Return the permission mappings for the current user */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['MappingResponse'][];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/auth/permissions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Return an exhaustive list of permissions known to Cryostat */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Permission'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v5/credentials': {
     parameters: {
       query?: never;
@@ -690,9 +578,11 @@ export interface paths {
         };
       };
       responses: {
-        /** @description OK */
-        200: {
+        /** @description The Stored Credential was created */
+        201: {
           headers: {
+            /** @description URI of the newly created Stored Credential */
+            Location?: string;
             [name: string]: unknown;
           };
           content: {
@@ -1025,14 +915,23 @@ export interface paths {
       };
       requestBody?: never;
       responses: {
-        /** @description OK */
+        /** @description The object is streamed directly in the response body (presigned downloads disabled) */
         200: {
           headers: {
             [name: string]: unknown;
           };
           content: {
-            'application/json': unknown;
+            'application/octet-stream': unknown;
           };
+        };
+        /** @description The object exists and presigned downloads are enabled; follow the Location header to download it */
+        308: {
+          headers: {
+            /** @description URL from which the object can be downloaded */
+            Location?: string;
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -1129,14 +1028,23 @@ export interface paths {
       };
       requestBody?: never;
       responses: {
-        /** @description OK */
+        /** @description The object is streamed directly in the response body (presigned downloads disabled) */
         200: {
           headers: {
             [name: string]: unknown;
           };
           content: {
-            'application/json': unknown;
+            'application/octet-stream': unknown;
           };
+        };
+        /** @description The object exists and presigned downloads are enabled; follow the Location header to download it */
+        308: {
+          headers: {
+            /** @description URL from which the object can be downloaded */
+            Location?: string;
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -1233,14 +1141,23 @@ export interface paths {
       };
       requestBody?: never;
       responses: {
-        /** @description OK */
+        /** @description The object is streamed directly in the response body (presigned downloads disabled) */
         200: {
           headers: {
             [name: string]: unknown;
           };
           content: {
-            'application/json': unknown;
+            'application/octet-stream': unknown;
           };
+        };
+        /** @description The object exists and presigned downloads are enabled; follow the Location header to download it */
+        308: {
+          headers: {
+            /** @description URL from which the object can be downloaded */
+            Location?: string;
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -1737,14 +1654,23 @@ export interface paths {
       };
       requestBody?: never;
       responses: {
-        /** @description OK */
+        /** @description The object is streamed directly in the response body (presigned downloads disabled) */
         200: {
           headers: {
             [name: string]: unknown;
           };
           content: {
-            'application/json': unknown;
+            'application/octet-stream': unknown;
           };
+        };
+        /** @description The object exists and presigned downloads are enabled; follow the Location header to download it */
+        308: {
+          headers: {
+            /** @description URL from which the object can be downloaded */
+            Location?: string;
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -1831,16 +1757,18 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/x-www-form-urlencoded': {
+          'multipart/form-data': {
             /** Format: binary */
             template?: string;
           };
         };
       };
       responses: {
-        /** @description OK */
-        200: {
+        /** @description The event template was created */
+        201: {
           headers: {
+            /** @description URI of the newly created event template */
+            Location?: string;
             [name: string]: unknown;
           };
           content: {
@@ -2154,7 +2082,7 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/x-www-form-urlencoded': {
+          'multipart/form-data': {
             name?: string;
             /** Format: binary */
             probeTemplate?: string;
@@ -2162,9 +2090,11 @@ export interface paths {
         };
       };
       responses: {
-        /** @description OK */
-        200: {
+        /** @description The probe template was created */
+        201: {
           headers: {
+            /** @description URI of the newly created probe template */
+            Location?: string;
             [name: string]: unknown;
           };
           content: {
@@ -2674,7 +2604,7 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/x-www-form-urlencoded': {
+          'multipart/form-data': {
             /**
              * @description A JSON object of string key-value labels, sent as the raw text of
              *     the form field.
@@ -2697,13 +2627,6 @@ export interface paths {
               [key: string]: unknown;
             };
           };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -2788,7 +2711,7 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/x-www-form-urlencoded': {
+          'multipart/form-data': {
             /**
              * @description A JSON object of string key-value labels, sent as the raw text of
              *     the form field.
@@ -2805,13 +2728,6 @@ export interface paths {
       responses: {
         /** @description Created */
         201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
           headers: {
             [name: string]: unknown;
           };
@@ -3172,9 +3088,11 @@ export interface paths {
         };
       };
       responses: {
-        /** @description OK */
-        200: {
+        /** @description The Automated Rule was created */
+        201: {
           headers: {
+            /** @description URI of the newly created Automated Rule */
+            Location?: string;
             [name: string]: unknown;
           };
           content: {
@@ -3427,13 +3345,24 @@ export interface paths {
         };
       };
       responses: {
-        /** @description OK */
-        200: {
+        /** @description The target definition was created */
+        201: {
           headers: {
+            /** @description URI of the newly created target */
+            Location?: string;
             [name: string]: unknown;
           };
           content: {
             'application/json': components['schemas']['Target'];
+          };
+        };
+        /** @description Dry run only: the target definition is acceptable. The body is the candidate target, which was not persisted and so has no ID assigned. */
+        202: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
           };
         };
         /** @description Bad Request */
@@ -3925,11 +3854,7 @@ export interface paths {
         };
         cookie?: never;
       };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['HttpServerResponse'];
-        };
-      };
+      requestBody?: never;
       responses: {
         /** @description Heap dump requested; the body is the job ID */
         200: {
@@ -3990,7 +3915,7 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/x-www-form-urlencoded': {
+          'multipart/form-data': {
             /** Format: binary */
             heapDump?: string;
             jobId?: string;
@@ -4006,13 +3931,6 @@ export interface paths {
       responses: {
         /** @description Created */
         201: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Bad Request */
-        400: {
           headers: {
             [name: string]: unknown;
           };
@@ -4111,11 +4029,7 @@ export interface paths {
         };
         cookie?: never;
       };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['HttpServerResponse'];
-        };
-      };
+      requestBody?: never;
       responses: {
         /** @description OK */
         200: {
@@ -4134,13 +4048,6 @@ export interface paths {
           content: {
             'text/plain': string;
           };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -4221,11 +4128,7 @@ export interface paths {
         };
         cookie?: never;
       };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['HttpServerResponse'];
-        };
-      };
+      requestBody?: never;
       responses: {
         /** @description Thread dump requested; the body is the job ID */
         200: {
@@ -4235,13 +4138,6 @@ export interface paths {
           content: {
             'text/plain': string;
           };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -5436,6 +5332,7 @@ export interface paths {
       parameters: {
         query: {
           autoanalyze?: boolean;
+          deleteCandidates?: boolean;
           fromTimestamp: number;
           tag?: string;
           toTimestamp: number;
@@ -5488,6 +5385,118 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v5/targets/{jvmId}/recordings/{filename}/view': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** View */
+    get: {
+      parameters: {
+        query?: {
+          cellHeight?: number;
+          truncate?: string;
+          verbose?: boolean;
+          view?: string;
+          width?: number;
+        };
+        header?: never;
+        path: {
+          filename: string;
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': string;
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v5/targets/{jvmId}/recordings/{filename}/views': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Views */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          filename: string;
+          jvmId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ViewList'];
+          };
+        };
+        /** @description Not Authorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Not Allowed */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v5/targets/{jvmId}/recordings/{remoteId}': {
     parameters: {
       query?: never;
@@ -5514,14 +5523,23 @@ export interface paths {
       };
       requestBody?: never;
       responses: {
-        /** @description OK */
+        /** @description The object is streamed directly in the response body (presigned downloads disabled) */
         200: {
           headers: {
             [name: string]: unknown;
           };
           content: {
-            'application/octet-stream': string;
+            'application/octet-stream': unknown;
           };
+        };
+        /** @description The object exists and presigned downloads are enabled; follow the Location header to download it */
+        308: {
+          headers: {
+            /** @description URL from which the object can be downloaded */
+            Location?: string;
+            [name: string]: unknown;
+          };
+          content?: never;
         };
         /** @description Not Authorized */
         401: {
@@ -6467,7 +6485,7 @@ export interface components {
     ExternalService: {
       available: boolean;
       configured: boolean;
-      /** Format: uri */
+      /** Format: uri-reference */
       url?: string;
     };
     Field: {
@@ -6491,12 +6509,6 @@ export interface components {
       metadata: components['schemas']['Metadata'];
       /** Format: int64 */
       size: number;
-    };
-    HttpServerResponse: {
-      chunked?: boolean;
-      /** Format: int32 */
-      statusCode?: number;
-      statusMessage?: string;
     };
     InternalService: {
       available: boolean;
