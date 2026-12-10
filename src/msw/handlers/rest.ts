@@ -72,11 +72,11 @@ export const restHandlers = [
     const auth: components['schemas']['AuthResponse'] = { username: 'preview-user' };
     return HttpResponse.json(auth);
   }),
-  http.post('*/api/beta/auth/check', () => {
+  http.post('*/api/v5/auth/check', () => {
     const resp: PermissionResponse = { authorized: true };
     return HttpResponse.json(resp);
   }),
-  http.post('*/api/beta/auth/mapping', () => {
+  http.post('*/api/v5/auth/mapping', () => {
     const resp: Mapping[] = [
       {
         permission: {

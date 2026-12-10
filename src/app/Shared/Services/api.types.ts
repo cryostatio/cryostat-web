@@ -26,7 +26,7 @@ import {
 } from 'src/schema/graphql.types';
 import { components, paths } from 'src/schema/openapi.types';
 
-export type ApiVersion = 'unversioned' | 'v5' | 'beta';
+export type ApiVersion = 'unversioned' | 'v5';
 
 // ======================================
 // Common Resources

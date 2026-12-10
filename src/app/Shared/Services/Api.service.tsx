@@ -360,7 +360,7 @@ export class ApiService {
   checkPermission(permission: string): Observable<PermissionResponse> {
     const body = new window.FormData();
     body.append('permission', permission);
-    return this.sendRequest('beta', `auth/check`, {
+    return this.sendRequest('v5', `auth/check`, {
       method: 'POST',
       body,
     }).pipe(
@@ -370,7 +370,7 @@ export class ApiService {
   }
 
   getPermissions(): Observable<Mapping[]> {
-    return this.sendRequest('beta', `auth/mapping`, {
+    return this.sendRequest('v5', `auth/mapping`, {
       method: 'POST',
     }).pipe(
       concatMap((resp) => resp.json()),
@@ -2239,7 +2239,7 @@ export class ApiService {
   getRecordingViews(jvmId: string, filename: string, suppressNotifications = false): Observable<ViewList> {
     return this.doGet<ViewList>(
       `targets/${encodeURIComponent(jvmId)}/recordings/${encodeURIComponent(filename)}/views`,
-      'beta',
+      'v5',
       undefined,
       suppressNotifications,
     );
@@ -2252,7 +2252,7 @@ export class ApiService {
     suppressNotifications = false,
   ): Observable<Response> {
     return this.sendRequest(
-      'beta',
+      'v5',
       `targets/${encodeURIComponent(jvmId)}/recordings/${encodeURIComponent(filename)}/view`,
       { method: 'GET' },
       params,
